@@ -1,38 +1,34 @@
 # GimankMode
 
-**GimankMode** adalah proyek riset kompatibilitas dan porting Oplus Game Assistant agar fitur-fiturnya dapat digunakan pada perangkat Android berbasis AOSP.
+**Project goal:** investigate and adapt the original Oplus Game Assistant experience for AOSP-based Android ROMs, rather than building a generic game overlay with a similar appearance.
 
-## Tujuan
+## Current state
 
-Mengupayakan pengalaman Oplus Game Assistant yang autentik pada ROM non-ColorOS/OxygenOS, bukan sekadar membuat aplikasi baru dengan tampilan serupa.
+The repository currently contains an Android diagnostic application and GitHub Actions build workflows. The diagnostic app inventories visible OEM-related packages and Android services, and can request a root identity check after the user taps the button.
 
-## Arah Pengembangan
+**This is not yet an Oplus Game Assistant port.** No proprietary Oplus API, Binder service, native library, or game optimization feature is assumed to work until it has been identified and tested.
 
-- Menganalisis APK Oplus Game Assistant dan dependensinya.
-- Mengidentifikasi fitur yang dapat berjalan tanpa framework Oplus.
-- Mengembangkan lapisan kompatibilitas untuk lingkungan AOSP.
-- Memisahkan fitur mandiri dari fitur yang membutuhkan layanan atau framework vendor.
-- Menguji kompatibilitas pada perangkat dan ROM target.
+## Engineering principles
 
-## Lingkungan Pengujian Awal
+1. Preserve the original Oplus user experience where technically and legally possible.
+2. Separate portable Android functionality from Oplus/ColorOS-specific integrations.
+3. Use explicit capability checks; never treat the presence of root as proof that an OEM framework is available.
+4. Keep initial diagnostics read-only. Any future privileged operation must have a narrow purpose, explicit user consent, and a safe failure path.
+5. Do not redistribute proprietary APKs or libraries without the necessary rights.
 
-- Platform: Android berbasis AOSP.
-- Akses root: KernelSU.
-- Build: direncanakan melalui GitHub Actions.
+## Build
 
-## Status Proyek
+Open **Actions → Build GimankMode** and download the **GimankMode-debug** artifact after a successful run.
 
-**Tahap awal — dokumentasi dan analisis teknis.**
+## Repository map
 
-Belum ada klaim bahwa Oplus Game Assistant sudah berhasil berjalan di AOSP. Fitur, dependensi, dan batas kompatibilitas akan ditentukan berdasarkan analisis APK serta pengujian nyata.
+- app/ — Android diagnostic application.
+- .github/workflows/build.yml — debug APK build.
+- .github/workflows/apk-analysis.yml — metadata inventory for supplied APKs.
+- tools/ — APK inspection utilities.
+- docs/ — project status, preliminary findings, and architecture notes.
+- input/apks/ — local analysis input location; proprietary APKs are not committed.
 
-## Prinsip Pengembangan
+## Next milestone
 
-1. Prioritaskan kompatibilitas dan fungsi yang benar-benar berjalan.
-2. Jangan menganggap API atau layanan Oplus tersedia di AOSP.
-3. Pertahankan atribusi dan lisensi komponen pihak ketiga.
-4. Dokumentasikan kebutuhan root, dependensi vendor, dan batasan setiap fitur.
-
-## Disclaimer
-
-GimankMode adalah proyek komunitas/eksperimental dan tidak berafiliasi secara resmi dengan OPPO atau Oplus.
+Re-run the APK inventory and inspect manifests, package identities, signing certificates, DEX references, native dependencies, and service/API call sites. Then classify each feature as portable, adaptable, OEM-dependent, or unavailable on a given AOSP build.
