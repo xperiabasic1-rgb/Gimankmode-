@@ -1,48 +1,55 @@
 # GimankMode — Project Status
 
 ## Objective
-Explore compatibility of the original Oplus Game Assistant experience with AOSP-based Android ROMs. The goal is to adapt the original stack where feasible, not merely reproduce its appearance.
+Adapt the original Oplus Game Assistant application and its supporting Oplus services for AOSP-based ROMs. Preserve the original UI, resources, and interaction flows wherever technically feasible; replace only dependencies that cannot run outside ColorOS/OxygenOS.
 
-## Initial environment
-- Target platform: AOSP-based ROM, Android 17 is the first validation target. Android 13+ remains the intended compatibility range; exact device and ROM build remain to be confirmed.
-- Root solution: KernelSU.
-- Build system: GitHub Actions.
+## Confirmed target matrix
+- Device: Xiaomi Redmi Note 10 Pro, codename `sweet` (current working target; final test build still to be supplied).
+- Android: Android 16 or Android 17.
+- ROM families under consideration: PixelOS or LineageOS as AOSP bases.
+- Candidate ROMs for actual validation: crDroid or Evolution X. The exact ROM and build are not selected yet.
+- Root: KernelSU.
+- Build system: GitHub Actions; user workflow is phone-first.
+- Minimum intended compatibility range: Android 13+, subject to per-version validation.
 
 ## Completed
-- Diagnostic Android app scaffold builds successfully through GitHub Actions (debug artifact run 49936205618).
-- Initial diagnostic app inventories visible OEM-related packages and Android services, and checks root identity only after explicit user action.
-- Compatibility architecture documented in docs/COMPATIBILITY_ARCHITECTURE.md.
-- Supplied archive 0.zip inspected; first-pass manifest, DEX string, component, and native-library report committed in docs/APK_ANALYSIS_RESULTS.md.
+- Diagnostic Android app scaffold builds through GitHub Actions (debug artifact run 49936205618). This remains an engineering harness, not the product UI.
+- Supplied archive `0.zip` inspected; first-pass manifest, DEX string, component, and native-library report is in `docs/APK_ANALYSIS_RESULTS.md`.
+- Original FPS-assistant UI classes and COSA FPS/GPU API declarations identified in `docs/OPLUS_FPS_GPU_TRACE.md`.
+- A device-specific validation strategy for `sweet` and the candidate ROM families is documented in `docs/SWEET_AOSP_PORT_PLAN.md`.
 
 ## Current phase
-**Phase 3: AOSP runtime foundations.**
+**Phase 1B: original APK compatibility mapping, before product implementation.**
 
-- Android 13+ is the minimum product target.
-- Real-time CPU, GPU, and per-game FPS telemetry is a core requirement; see `docs/REALTIME_TELEMETRY.md`.
-- CPU utilization is sampled live from aggregate `/proc/stat` counters, read-only, at approximately one-second intervals.
-- CPU frequency is optionally read from standard readable cpufreq sysfs nodes; it is shown as unavailable when the kernel does not expose a readable source.
-- GPU and per-game FPS remain `N/A`; no trustworthy provider has been verified yet.
-- User can select an installed launchable app and grant Android Usage Access for foreground-session event detection. This is session identification only, not FPS attribution.
-- Overlay and game controls are not implemented or validated yet.
+The repository's existing diagnostic app is not an Oplus Game Assistant port. Do not treat its screen as the intended UI or expand it into a generic replacement.
 
-## Confirmed findings
+## Confirmed static findings
 - Archive contains COSA 17.0.36, Colorx 17.0.31, Game Assistant 10.41.21, and another Game Assistant build 11.0.9.
-- Both Game Assistant APKs declare package com.oplus.games but are distinct releases with substantial DEX overlap.
+- Both Game Assistant APKs declare package `com.oplus.games` but are distinct releases with substantial DEX overlap. They must be compared and one selected as the initial adaptation base before packaging.
 - Game Assistant references COSA SDK and Oiface interfaces; COSA declares HyperBoost/Game SDK services and Oplus-defined permissions.
 - Colorx declares an Oplus-specific required device feature and protected provider/activity.
 - All supplied APKs contain ARM64 native libraries; the 35 packaged .so files scanned are ELF64 AArch64.
-- Colorx native libraries directly depend on Oplus-specific components, including vendor.oplus.hardware.gameinference-V1-ndk.so, libocenter.so, libostatslog.so, and ocenter-aidl-cpp.so.
+- Colorx native libraries directly depend on Oplus-specific components, including `vendor.oplus.hardware.gameinference-V1-ndk.so`, `libocenter.so`, `libostatslog.so`, and `ocenter-aidl-cpp.so`.
+- FPS/GPU API declarations include read paths, listener names, and separate frame-insertion APIs. Static declarations do not prove runtime availability on AOSP.
+
+## Required implementation principles
+1. Preserve original Oplus UI/resources and activity/fragment flows where possible; do not replace them with a newly designed lookalike.
+2. Inventory and classify each Oplus dependency before removing or substituting it.
+3. Separate portable Android components from Oplus/COSA/Oiface integrations behind explicit adapters.
+4. Keep telemetry read-only. Display actual CPU/GPU/game-FPS values only when a source is verified; otherwise show unavailable rather than fabricated data.
+5. Distinguish measured game FPS from frame-insertion target FPS and display refresh rate.
+6. Do not invoke GPU-frequency setters, HyperBoost tuning, frame insertion, thermal policy writes, or unknown vendor commands during compatibility work.
+7. KernelSU is an optional privilege mechanism, not a substitute for missing framework classes, Binder services, permissions, HALs, or vendor libraries.
+8. Do not commit proprietary APKs or native libraries to the public repository unless redistribution rights are established.
 
 ## Next work
-1. Validate CPU sampling on physical Android 13–17 devices and improve per-core/frequency reporting only where sources are verified.
-2. Add device-verified GPU telemetry providers where the kernel/vendor exposes reliable sources.
-3. Add per-game FPS sampling only through interfaces that provide trustworthy frame attribution.
-4. Validate user-managed game selection and Usage Access foreground event detection across Android 13–17 ROMs; then implement an explicit overlay permission flow.
-5. Continue resolving original Oplus call sites and map features to verified AOSP replacements or optional OEM adapters.
-6. Test on the confirmed target ROM/device; do not mark a feature working before runtime validation.
-
-## Important constraint
-KernelSU can grant privileged access when authorized, but it does not itself provide missing Oplus framework classes, Binder services, permission definitions, vendor libraries, HAL implementations, or device-specific interfaces.
+1. Compare the two `com.oplus.games` builds and select one initial base using UI/resource coverage, dependency surface, and Android 16/17 compatibility evidence.
+2. Produce an exact component/API dependency map for Game Assistant → COSA/Oiface/Colorx, identifying which calls are essential to launch, UI, overlay, telemetry, and game controls.
+3. Inspect original app resources and layouts so the port can retain the actual Oplus interface.
+4. Implement a compatibility boundary around OEM calls; fail closed when an Oplus service or permission is absent.
+5. Build an installability-only experiment before attempting overlay, telemetry, or game controls.
+6. Validate on `sweet` with the exact Android 16/17 ROM build once installed. Candidate ROMs remain crDroid or Evolution X; PixelOS/LineageOS are base-family references, not a confirmed installed ROM.
+7. Add CPU/GPU/FPS providers only after confirming their source and measurement semantics on the target kernel/vendor.
 
 ## Validation rule
-No feature is marked working until built and tested on the confirmed target ROM/device. Static DEX strings, package-name matches, and successful root identity checks are not proof of feature compatibility. Proprietary APKs are analysis inputs and are not committed to this repository.
+No feature is marked working until built and tested on the confirmed target ROM/device. Static DEX strings, package-name matches, and successful root identity checks are not proof of compatibility.
