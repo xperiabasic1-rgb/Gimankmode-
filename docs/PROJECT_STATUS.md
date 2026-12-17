@@ -53,3 +53,14 @@ The repository's existing diagnostic app is not an Oplus Game Assistant port. Do
 
 ## Validation rule
 No feature is marked working until built and tested on the confirmed target ROM/device. Static DEX strings, package-name matches, and successful root identity checks are not proof of compatibility.
+
+## Latest engineering step — target ROM probe
+
+A read-only runtime probe has been added for the temporary target device, Redmi Note 10 Pro (`sweet`):
+
+- Script: [`tools/device_probe.sh`](../tools/device_probe.sh)
+- Instructions: [`docs/TARGET_DEVICE_RUNTIME_PROBE.md`](TARGET_DEVICE_RUNTIME_PROBE.md)
+
+The probe collects Android build identity, Oplus/COSA/Oiface package and Binder-service presence, relevant properties, and readable standard CPU/GPU telemetry nodes. It does not write sysfs, tune clocks, change thermal policy, or invoke undocumented vendor APIs.
+
+**Current state:** static APK analysis is complete enough to identify major OEM dependencies; target-ROM runtime evidence is still missing. No original Oplus APK port or successful runtime compatibility claim is being made yet.
