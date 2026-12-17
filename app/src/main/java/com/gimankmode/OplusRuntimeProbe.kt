@@ -77,6 +77,11 @@ object OplusRuntimeProbe {
         } ?: return "NOT DECLARED  $kind  $expectedSimpleName"
 
         val enabled = component.enabled && (component.applicationInfo?.enabled ?: false)
+        val permission = when (component) {
+            is android.content.pm.ActivityInfo -> component.permission
+            is android.content.pm.ServiceInfo -> component.permission
+            else -> null
+        }
         return buildString {
             append(if (enabled) "ENABLED" else "DISABLED")
             append("  ")
@@ -86,7 +91,7 @@ object OplusRuntimeProbe {
             append(" · exported=")
             append(component.exported)
             append(" · permission=")
-            append(component.permission ?: "none")
+            append(permission ?: "none")
             append(" · process=")
             append(component.processName ?: "default")
             if (kind == "ACTIVITY") {
