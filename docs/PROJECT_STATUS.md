@@ -104,3 +104,12 @@ Prior static archive analysis, a ColorOS runtime baseline, and an automated deep
 ## Continuation note — 2026-12-17
 
 The user has already uploaded the source archive multiple times in earlier conversations and cannot upload it again at present. Do not ask for another upload as the default next step and do not restart the analysis. Continue using the retained archive findings and repository reports. Work that can be completed from those findings may proceed; binary-dependent steps (editing original DEX/resources, rebuilding, signing, and install validation) must remain explicitly blocked until the APK bytes are available through another user-controlled route. Do not claim a successful original-APK port or present the diagnostic harness as the product.
+
+
+## Private APK recovery tooling — 2026-12-17
+
+- Added `tools/export_installed_oplus_apks.sh` for read-only export of installed Oplus package APKs on the rooted phone.
+- Added `tools/verify_private_apk_inputs.sh` to validate exported APK ZIP integrity and report SHA-256, package name, and SDK metadata locally.
+- Added `docs/LOCAL_APK_RECOVERY.md` instructions for both steps.
+- APKs remain private and are not uploaded to the public repository. Exported installed versions must be identified and compared; they are not assumed to match the archived 10.41.21 / 11.0.9 candidates.
+- CI now syntax-checks both local recovery scripts. This validates script syntax only; it does not decompile or port the original APK.
