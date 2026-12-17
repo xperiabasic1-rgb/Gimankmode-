@@ -94,7 +94,11 @@ object OplusRuntimeProbe {
             else -> component.enabled
         }
         val enabled = appEnabled && componentEnabled
-        val permission = component.permission
+        val permission = when (component) {
+            is android.content.pm.ServiceInfo -> component.permission
+            is android.content.pm.ActivityInfo -> component.permission
+            else -> null
+        }
         val enabledSource = when (override) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> "app override"
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED -> "app override"
