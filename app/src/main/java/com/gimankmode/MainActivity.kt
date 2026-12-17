@@ -21,6 +21,7 @@ class MainActivity : Activity() {
     private lateinit var packageStatus: TextView
     private lateinit var serviceStatus: TextView
     private lateinit var apiStatus: TextView
+    private lateinit var aospStatus: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,6 +52,8 @@ class MainActivity : Activity() {
         sectionView("ANDROID SERVICES", serviceStatus)
         apiStatus = text("Framework API scan not run yet.", 14f, 0xFFE7E7EA.toInt())
         sectionView("OPLUS FRAMEWORK API", apiStatus)
+        aospStatus = text("AOSP capability scan not run yet.", 14f, 0xFFE7E7EA.toInt())
+        sectionView("AOSP COMPATIBILITY", aospStatus)
         rootStatus = text("Root status has not been checked.", 14f, 0xFFE7E7EA.toInt())
         sectionView("KERNELSU / ROOT", rootStatus)
 
@@ -106,6 +109,9 @@ class MainActivity : Activity() {
             "No matching OEM packages were visible to this app. This does not prove the services are absent."
         } else matches.joinToString("\n")
         apiStatus.text = probeFrameworkClasses()
+        aospStatus.text = AospCapabilityProbe.inspect(this).joinToString("\\n\\n") { item ->
+            "${item.state}  ${item.name}\\n${item.detail}"
+        }
 
         serviceStatus.text = "Reading Android service registry…"
         Thread {
