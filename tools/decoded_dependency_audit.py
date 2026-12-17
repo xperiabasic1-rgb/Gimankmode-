@@ -9,15 +9,15 @@ import argparse, collections, json, pathlib, re, xml.etree.ElementTree as ET
 
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 PATTERNS = {
-    "application_startup": re.compile(r"GameSpaceApplication|attachBaseContext|onCreate\\s*\\(", re.I),
+    "application_startup": re.compile(r"GameSpaceApplication|attachBaseContext|onCreate\s*\(", re.I),
     "launcher_activity": re.compile(r"JumpSpaceActivity|StartActivity", re.I),
-    "cosa_binding": re.compile(r"com\\.oplus\\.cosa|COSAService|ICOSASDKManager|bindService\\s*\\(", re.I),
-    "oiface": re.compile(r"Oiface|IOIface|android\\.os\\.ServiceManager", re.I),
+    "cosa_binding": re.compile(r"com\.oplus\.cosa|COSAService|ICOSASDKManager|bindService\s*\(", re.I),
+    "oiface": re.compile(r"Oiface|IOIface|android\.os\.ServiceManager", re.I),
     "game_dock": re.compile(r"GameDockService|GameSpaceInterfaceService|GameDock", re.I),
-    "floating_window": re.compile(r"FloatWindowManagerService|WindowManager\\.LayoutParams|TYPE_APPLICATION_OVERLAY", re.I),
+    "floating_window": re.compile(r"FloatWindowManagerService|WindowManager\.LayoutParams|TYPE_APPLICATION_OVERLAY", re.I),
     "fps_gpu": re.compile(r"FpsAssistant|FpsAssist|getCurGpuFreq|getGpuFreqCtrlInfo|getFrameInsertFps|getGpuLoad|readGpuLoad", re.I),
-    "native_loading": re.compile(r"System\\.loadLibrary|System\\.load\\s*\\(", re.I),
-    "reflection_dynamic": re.compile(r"Class\\.forName|DexClassLoader|PathClassLoader|loadClass\\s*\\(", re.I),
+    "native_loading": re.compile(r"System\.loadLibrary|System\.load\s*\(", re.I),
+    "reflection_dynamic": re.compile(r"Class\.forName|DexClassLoader|PathClassLoader|loadClass\s*\(", re.I),
 }
 UI_NAME = re.compile(r"(home|game|dock|float|fps|assistant|panel|sidebar|space|setting)", re.I)
 OEM_PERMISSION = re.compile(r"(oppo|oplus|coloros|heytap)", re.I)
