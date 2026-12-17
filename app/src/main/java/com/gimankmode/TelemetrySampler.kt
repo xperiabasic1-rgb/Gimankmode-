@@ -53,4 +53,31 @@ class TelemetrySampler {
             CpuSample(null, status = "CPU counters unavailable", frequencySummary = frequency)
         }
     }
+    private fun readAverageFrequency(): String? {
+        return try {
+            val cpuRoot = File("/sys/devices/system/cpu")
+            val coreValues = cpuRoot.listFiles()
+                ?.filter { it.name.matches(Regex("cpu[0-9]+")) }
+                ?.mapNotNull { core ->
+                    val file = File(core, "cpufreq/scaling_cur_freq")
+                    val khz = if (file.canRead()) file.readText().trim().toLongOrNull() else null
+                    khz?.takeIf { it > 0L }
+                }.orEmpty()
+
+            val values = if (coreValues.isNotEmpty()) coreValues else {
+                File(cpuRoot, "cpufreq").listFiles()
+                    ?.filter { it.name.startsWith("policy") }
+                    ?.mapNotNull { policy ->
+                        val file = File(policy, "scaling_cur_freq")
+                        val khz = if (file.canRead()) file.readText().trim().toLongOrNull() else null
+                        khz?.takeIf { it > 0L }
+                    }.orEmpty()
+            }
+            if (values.isEmpty()) null
+            else "avg " + String.format(java.util.Locale.US, "%.0f", values.average() / 1000.0) + " MHz"
+        } catch (_: Exception) {
+            null
+        }
+    }
+
 }
