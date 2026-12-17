@@ -3,6 +3,8 @@ package com.gimankmode
 import android.app.Activity
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.view.Gravity
@@ -22,6 +24,14 @@ class MainActivity : Activity() {
     private lateinit var serviceStatus: TextView
     private lateinit var apiStatus: TextView
     private lateinit var aospStatus: TextView
+    private lateinit var cpuStatus: TextView
+    private lateinit var telemetryState: TextView
+
+    private val telemetrySampler = TelemetrySampler()
+    private val telemetryHandler = Handler(Looper.getMainLooper())
+    private val telemetryTick = object : Runnable {
+        override fun run() { updateTelemetry(); telemetryHandler.postDelayed(this, 1000L) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +40,9 @@ class MainActivity : Activity() {
         buildScreen()
         refreshBasicDiagnostics()
     }
+
+    override fun onResume() { super.onResume(); telemetryHandler.removeCallbacks(telemetryTick); telemetryHandler.post(telemetryTick) }
+    override fun onPause() { telemetryHandler.removeCallbacks(telemetryTick); super.onPause() }
 
     private fun buildScreen() {
         val scroll = ScrollView(this).apply { setBackgroundColor(0xFF101114.toInt()) }
@@ -46,6 +59,19 @@ class MainActivity : Activity() {
         })
         section("DEVICE", Build.MANUFACTURER + " " + Build.MODEL + "\nAndroid " +
             Build.VERSION.RELEASE + " · SDK " + Build.VERSION.SDK_INT + "\nBuild: " + Build.DISPLAY)
+        cpuStatus = text("CPU  —", 24f, 0xFFFFFFFF.toInt())
+        telemetryState = text("GPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source", 13f, 0xFFB7BAC3.toInt())
+        val telemetryCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(14), dp(16), dp(16))
+            setBackgroundColor(0xFF1B1D22.toInt())
+        }
+        telemetryCard.addView(text("LIVE TELEMETRY", 11f, 0xFF8EAFFF.toInt()).apply { typeface = Typeface.DEFAULT_BOLD })
+        telemetryCard.addView(cpuStatus, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+        telemetryCard.addView(telemetryState, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        telemetryCard.addView(text("CPU utilization is sampled read-only from Linux /proc/stat. GPU and FPS remain unavailable until a trustworthy source is verified.", 11f, 0xFF9699A2.toInt()).apply { setPadding(0, dp(10), 0, 0) })
+        content.addView(telemetryCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+
         packageStatus = text("Scanning installed OEM packages…", 14f, 0xFFE7E7EA.toInt())
         sectionView("OEM COMPONENTS", packageStatus)
         serviceStatus = text("Service inventory not scanned yet.", 14f, 0xFFE7E7EA.toInt())
@@ -66,10 +92,16 @@ class MainActivity : Activity() {
             setOnClickListener { checkRoot() }
         }, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(8) })
         content.addView(text(
-            "Diagnostic build only. No system settings are changed and no game optimization is applied yet. OEM-dependent features will be implemented only after their API and service requirements are verified.",
+            "Early development build. CPU utilization is live; GPU, per-game FPS, overlay, and game controls are not implemented yet. No system settings are changed and no game optimization is applied.",
             12f, 0xFF9699A2.toInt()
         ).apply { setPadding(0, dp(18), 0, 0) })
         setContentView(scroll)
+    }
+
+    private fun updateTelemetry() {
+        val sample = telemetrySampler.sampleCpu()
+        cpuStatus.text = sample.utilizationPercent?.let { "CPU  " + String.format(java.util.Locale.US, "%.1f", it) + "%" } ?: "CPU  —"
+        telemetryState.text = "Source: " + sample.source + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
     }
 
     private fun section(title: String, body: String) {
