@@ -8,6 +8,7 @@ on:
       - "input/apks/**"
       - "tools/apk_inventory.py"
       - "tools/apk_manifest_report.py"
+      - "tools/binder_aidl_scan.py"
       - ".github/workflows/apk-analysis.yml"
 
 permissions:
@@ -48,6 +49,12 @@ jobs:
           python3 tools/apk_manifest_report.py \
             --input input/apks \
             --output reports/apk-manifests.json
+
+      - name: Scan Binder and AIDL references when decompiled sources are provided
+        run: |
+          python3 tools/binder_aidl_scan.py \\
+            --input input/decompiled \\
+            --output reports/binder-aidl-map.json
 
       - name: Upload inventory report
         if: always()
