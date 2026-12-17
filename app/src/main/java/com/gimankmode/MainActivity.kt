@@ -20,6 +20,7 @@ class MainActivity : Activity() {
     private lateinit var rootStatus: TextView
     private lateinit var packageStatus: TextView
     private lateinit var serviceStatus: TextView
+    private lateinit var apiStatus: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +49,8 @@ class MainActivity : Activity() {
         sectionView("OEM COMPONENTS", packageStatus)
         serviceStatus = text("Service inventory not scanned yet.", 14f, 0xFFE7E7EA.toInt())
         sectionView("ANDROID SERVICES", serviceStatus)
+        apiStatus = text("Framework API scan not run yet.", 14f, 0xFFE7E7EA.toInt())
+        sectionView("OPLUS FRAMEWORK API", apiStatus)
         rootStatus = text("Root status has not been checked.", 14f, 0xFFE7E7EA.toInt())
         sectionView("KERNELSU / ROOT", rootStatus)
 
@@ -102,6 +105,7 @@ class MainActivity : Activity() {
         packageStatus.text = if (matches.isEmpty()) {
             "No matching OEM packages were visible to this app. This does not prove the services are absent."
         } else matches.joinToString("\n")
+        apiStatus.text = probeFrameworkClasses()
 
         serviceStatus.text = "Reading Android service registry…"
         Thread {
@@ -120,6 +124,31 @@ class MainActivity : Activity() {
                 }
             }
         }.start()
+    }
+
+    private fun probeFrameworkClasses(): String {
+        val candidates = listOf(
+            "com.oplus.content.OplusFeatureConfigManager",
+            "com.oplus.os.OplusBuild",
+            "com.oplus.inner.view.ViewWrapper",
+            "com.oplus.colorx.IColorxCallBack",
+            "com.oplus.cosa.gamemanagersdk.ICosaGameSdkService",
+            "com.oplus.os.IOplusPowerManager"
+        )
+        return candidates.joinToString("\n") { name ->
+            try {
+                Class.forName(name, false, classLoader)
+                "PRESENT  $name"
+            } catch (_: ClassNotFoundException) {
+                "MISSING  $name"
+            } catch (_: SecurityException) {
+                "BLOCKED  $name"
+            } catch (_: LinkageError) {
+                "LINKAGE ERROR  $name"
+            } catch (_: Throwable) {
+                "UNKNOWN  $name"
+            }
+        } + "\n\nClass visibility only; this does not prove a Binder service or feature is usable."
     }
 
     private fun checkRoot() {
