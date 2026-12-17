@@ -1,6 +1,10 @@
 package com.gimankmode
 
 import android.app.Activity
+import android.app.usage.UsageStatsManager
+import android.content.Intent
+import android.provider.Settings
+import android.app.AlertDialog
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -26,6 +30,10 @@ class MainActivity : Activity() {
     private lateinit var aospStatus: TextView
     private lateinit var cpuStatus: TextView
     private lateinit var telemetryState: TextView
+    private lateinit var gameStatus: TextView
+    private val gameSessionMonitor by lazy { GameSessionMonitor(this) }
+    private val preferences by lazy { getSharedPreferences("gimankmode", MODE_PRIVATE) }
+    private var selectedGamePackage: String? = null
 
     private val telemetrySampler = TelemetrySampler()
     private val telemetryHandler = Handler(Looper.getMainLooper())
@@ -37,6 +45,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.statusBarColor = 0xFF101114.toInt()
         window.navigationBarColor = 0xFF101114.toInt()
+        selectedGamePackage = preferences.getString("selected_game_package", null)
         buildScreen()
         refreshBasicDiagnostics()
     }
@@ -72,6 +81,17 @@ class MainActivity : Activity() {
         telemetryCard.addView(text("CPU utilization is sampled read-only from Linux /proc/stat. GPU and FPS remain unavailable until a trustworthy source is verified.", 11f, 0xFF9699A2.toInt()).apply { setPadding(0, dp(10), 0, 0) })
         content.addView(telemetryCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
 
+        gameStatus = text("No game selected.", 14f, 0xFFE7E7EA.toInt())
+        sectionView("GAME SESSION", gameStatus)
+        content.addView(Button(this).apply {
+            text = "SELECT GAME"
+            setOnClickListener { showGamePicker() }
+        }, LinearLayout.LayoutParams(-1, dp(50)).apply { bottomMargin = dp(8) })
+        content.addView(Button(this).apply {
+            text = "GRANT USAGE ACCESS"
+            setOnClickListener { openUsageAccessSettings() }
+        }, LinearLayout.LayoutParams(-1, dp(50)).apply { bottomMargin = dp(12) })
+
         packageStatus = text("Scanning installed OEM packages…", 14f, 0xFFE7E7EA.toInt())
         sectionView("OEM COMPONENTS", packageStatus)
         serviceStatus = text("Service inventory not scanned yet.", 14f, 0xFFE7E7EA.toInt())
@@ -102,6 +122,55 @@ class MainActivity : Activity() {
         val sample = telemetrySampler.sampleCpu()
         cpuStatus.text = sample.utilizationPercent?.let { "CPU  " + String.format(java.util.Locale.US, "%.1f", it) + "%" } ?: "CPU  —"
         telemetryState.text = "Source: " + sample.source + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
+    }
+
+    private fun showGamePicker() {
+        val games = try {
+            @Suppress("DEPRECATION")
+            packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+                .filter { packageManager.getLaunchIntentForPackage(it.packageName) != null }
+                .sortedBy { packageManager.getApplicationLabel(it).toString().lowercase() }
+        } catch (_: Exception) { emptyList() }
+
+        if (games.isEmpty()) {
+            gameStatus.text = "No launchable apps found."
+            return
+        }
+        val labels = games.map { packageManager.getApplicationLabel(it).toString() }.toTypedArray()
+        val current = games.indexOfFirst { it.packageName == selectedGamePackage }
+        AlertDialog.Builder(this)
+            .setTitle("Select a game")
+            .setSingleChoiceItems(labels, current) { dialog, which ->
+                selectedGamePackage = games[which].packageName
+                preferences.edit().putString("selected_game_package", selectedGamePackage).apply()
+                dialog.dismiss()
+                updateGameSession()
+            }
+            .setNegativeButton("CANCEL", null)
+            .setNeutralButton("CLEAR") { _, _ ->
+                selectedGamePackage = null
+                preferences.edit().remove("selected_game_package").apply()
+                updateGameSession()
+            }
+            .show()
+    }
+
+    private fun openUsageAccessSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        } catch (_: Exception) {
+            gameStatus.text = "Usage Access settings are unavailable on this ROM."
+        }
+    }
+
+    private fun updateGameSession() {
+        val state = gameSessionMonitor.inspect(selectedGamePackage)
+        val label = selectedGamePackage?.let { pkg ->
+            try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() }
+            catch (_: Exception) { pkg }
+        } ?: "No game selected"
+        gameStatus.text = "$label\\n" + state.detail +
+            if (!state.hasAccess) "\\nTap GRANT USAGE ACCESS, then enable GimankMode." else ""
     }
 
     private fun section(title: String, body: String) {
