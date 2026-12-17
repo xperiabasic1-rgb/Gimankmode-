@@ -86,7 +86,7 @@ def main() -> int:
     apks = sorted(root.glob("*.apk")) if root.exists() else []
     if not apks:
         print(f"No APK files found in {root}; skipping manifest report.", file=sys.stderr)
-        return 2
+        return 0
     reports = []
     for apk in apks:
         print(f"Reading manifest: {apk.name}")
