@@ -1,0 +1,64 @@
+# GimankMode — Progress Tracker
+
+Last updated: 2026-12-17
+
+## Overall progress
+
+**Estimated end-to-end project completion: 15%.**
+
+This is a milestone-weighted estimate, not a claim that 15% of the original APK has already been ported. The diagnostic harness is engineering tooling and does not count as delivered Oplus product functionality.
+
+| Milestone | Weight | Current completion | Contribution |
+|---|---:|---:|---:|
+| Original APK inventory, static analysis, runtime baseline | 20% | 75% | 15% |
+| Select original APK base and complete UI/dependency map | 15% | 0% | 0% |
+| Adapt original APK dependencies while preserving UI | 30% | 0% | 0% |
+| Package/sign and installability experiment | 10% | 0% | 0% |
+| Functional validation on ColorOS and AOSP | 20% | 0% | 0% |
+| Release hardening and documentation | 5% | 0% | 0% |
+| **Total** | **100%** |  | **15%** |
+
+The first milestone is partially complete because archive inventory, candidate comparison findings, key UI entry points, dependency symbols, and a ColorOS runtime baseline are documented. The base APK is still unselected and the detailed resource/call-site audit is incomplete.
+
+## Latest completed batch
+
+- Added a read-only runtime inventory for the known Oplus Game Assistant, COSA, and Colorx packages and key declared components.
+- Connected the inventory to the diagnostic screen. Package visibility and component declaration are explicitly not treated as proof of functional access.
+- Normalized GPU frequency samples reported in Hz, kHz, or MHz.
+- Added four JVM unit tests for GPU frequency conversion and invalid values.
+- Updated GitHub Actions to run JVM tests before assembling the debug APK.
+- Added workflow concurrency so newer pushes cancel superseded builds.
+
+## Latest CI result
+
+- Workflow run: [49947822449](https://github.com/xperiabasic1-rgb/Gimankmode-/actions/runs/49947822449)
+- Result: **success**
+- JVM unit tests: **success**
+- Debug APK assembly: **success**
+- Artifact upload: **success**
+- Artifact: `GimankMode-debug`
+
+The artifact is the diagnostic harness only. It is not a modified Oplus Game Assistant APK.
+
+## Current blocker
+
+The original private APK archive was analyzed in earlier work, but its binary files are not currently available to the workspace or GitHub Actions. Do not restart the analysis or ask the user to upload the same archive again by default. Binary editing, repackaging, signing, and original-APK install testing cannot be honestly completed until the APK bytes are available through a user-controlled local/private route.
+
+## Next gates
+
+1. Complete the evidence-based comparison of Game Assistant 10.41.21 and 11.0.9, including UI resources, manifest contracts, signing, and OEM call sites.
+2. Select one original APK base only when evidence supports the choice.
+3. Build the smallest installability-only patch while preserving original UI/resources.
+4. Validate original launch and game library on the ColorOS reference device.
+5. Map each blocked OEM service behind a narrow adapter; do not guess Binder transactions.
+6. Validate read-only telemetry and game overlay behavior on AOSP only after the original app launch path is working.
+
+## Progress reporting rule
+
+Every meaningful repository update should report:
+- overall end-to-end progress percentage;
+- current phase progress;
+- what changed and what CI verified;
+- what remains blocked.
+
+Increase the percentage only when a milestone has verifiable evidence. Documentation-only changes do not automatically increase implementation progress.
