@@ -4,6 +4,8 @@ set -euo pipefail
 
 ROOT="${1:-/sdcard/Download/GimankMode-private-input}"
 REPORT="${2:-$ROOT/verification-report.txt}"
+failures=0
+found=0
 
 for cmd in aapt sha256sum unzip; do
   command -v "$cmd" >/dev/null 2>&1 || {
@@ -35,17 +37,32 @@ mkdir -p "$(dirname "$REPORT")"
       continue
     fi
     for apk in "${files[@]}"; do
+      found=$((found + 1))
       echo "File: $apk"
       if ! unzip -t "$apk" >/dev/null 2>&1; then
         echo "ZIP_INTEGRITY: FAILED"
+        failures=$((failures + 1))
         continue
       fi
       echo "ZIP_INTEGRITY: OK"
       echo "SHA256: $(sha256sum "$apk" | awk '{print $1}')"
       badging="$(aapt dump badging "$apk" 2>&1 || true)"
-      echo "$badging" | grep -m1 "^package:" || echo "PACKAGE_METADATA: UNAVAILABLE"
-      echo "$badging" | grep -m1 "^sdkVersion:" || true
-      echo "$badging" | grep -m1 "^targetSdkVersion:" || true
+      package_line="$(printf '%s\\n' "$badging" | grep -m1 "^package:" || true)"
+      if [[ -z "$package_line" ]]; then
+        echo "PACKAGE_METADATA: UNAVAILABLE"
+        failures=$((failures + 1))
+      else
+        echo "$package_line"
+        actual_package="$(printf '%s\\n' "$package_line" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+        if [[ "$actual_package" != "$package" ]]; then
+          echo "PACKAGE_IDENTITY: MISMATCH (expected $package, got ${actual_package:-unknown})"
+          failures=$((failures + 1))
+        else
+          echo "PACKAGE_IDENTITY: MATCH"
+        fi
+      fi
+      printf '%s\\n' "$badging" | grep -m1 "^sdkVersion:" || true
+      printf '%s\\n' "$badging" | grep -m1 "^targetSdkVersion:" || true
     done
     if [[ -f "$dir/package-version.txt" ]]; then
       echo "Installed package version note:"
@@ -53,8 +70,18 @@ mkdir -p "$(dirname "$REPORT")"
     fi
     echo
   done
+  echo "APK files inspected: $found"
+  echo "Validation failures: $failures"
   echo "Do not upload proprietary APKs to the public repository."
 } | tee "$REPORT"
 
 echo
 echo "Verification report: $REPORT"
+if [[ "$found" -eq 0 ]]; then
+  echo "ERROR: no APK files found under $ROOT" >&2
+  exit 2
+fi
+if [[ "$failures" -gt 0 ]]; then
+  echo "ERROR: one or more APK checks failed" >&2
+  exit 1
+fi
