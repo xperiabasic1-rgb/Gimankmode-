@@ -36,7 +36,9 @@ object OplusRuntimeProbe {
                 pm.getPackageInfo(
                     target.packageName,
                     PackageManager.PackageInfoFlags.of(
-                        (PackageManager.GET_SERVICES or PackageManager.GET_ACTIVITIES).toLong()
+                        (PackageManager.GET_SERVICES or PackageManager.GET_ACTIVITIES or
+                            PackageManager.GET_DISABLED_COMPONENTS or
+                            PackageManager.GET_DISABLED_UNTIL_USED_COMPONENTS).toLong()
                     )
                 )
             } catch (_: PackageManager.NameNotFoundException) {
@@ -48,10 +50,10 @@ object OplusRuntimeProbe {
             val services = info.services.orEmpty().toList()
             val activities = info.activities.orEmpty().toList()
             val serviceLines = target.expectedServices.map { simpleName ->
-                componentLines("SERVICE", simpleName, services)
+                componentLines(pm, target.packageName, info.applicationInfo?.enabled ?: true, "SERVICE", simpleName, services)
             }
             val activityLines = target.expectedActivities.map { simpleName ->
-                componentLines("ACTIVITY", simpleName, activities)
+                componentLines(pm, target.packageName, info.applicationInfo?.enabled ?: true, "ACTIVITY", simpleName, activities)
             }
             buildString {
                 append(target.packageName)
@@ -68,6 +70,9 @@ object OplusRuntimeProbe {
     }
 
     private fun componentLines(
+        pm: PackageManager,
+        packageName: String,
+        appEnabled: Boolean,
         kind: String,
         expectedSimpleName: String,
         components: List<out ComponentInfo>
@@ -76,14 +81,32 @@ object OplusRuntimeProbe {
             info.name == expectedSimpleName || info.name.endsWith(".$expectedSimpleName")
         } ?: return "NOT DECLARED  $kind  $expectedSimpleName"
 
-        val enabled = component.enabled && (component.applicationInfo?.enabled ?: false)
-        val permission = when (component) {
-            is android.content.pm.ActivityInfo -> component.permission
-            is android.content.pm.ServiceInfo -> component.permission
-            else -> null
+        val override = try {
+            pm.getComponentEnabledSetting(android.content.ComponentName(packageName, component.name))
+        } catch (_: Exception) {
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+        }
+        val componentEnabled = when (override) {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> false
+            else -> component.enabled
+        }
+        val enabled = appEnabled && componentEnabled
+        val permission = component.permission
+        val enabledSource = when (override) {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> "app override"
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED -> "app override"
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER -> "user disabled"
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> "disabled until used"
+            else -> "manifest default"
         }
         return buildString {
             append(if (enabled) "ENABLED" else "DISABLED")
+            append(" (")
+            append(enabledSource)
+            append(")")
             append("  ")
             append(kind)
             append("  ")
