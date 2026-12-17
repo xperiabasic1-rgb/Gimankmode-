@@ -18,6 +18,7 @@ PATTERNS = {
     "fps_gpu": re.compile(r"FpsAssistant|FpsAssist|getCurGpuFreq|getGpuFreqCtrlInfo|getFrameInsertFps|getGpuLoad|readGpuLoad", re.I),
     "native_loading": re.compile(r"System\.loadLibrary|System\.load\s*\(", re.I),
     "reflection_dynamic": re.compile(r"Class\.forName|DexClassLoader|PathClassLoader|loadClass\s*\(", re.I),
+    "layout_inflation": re.compile(r"R\.layout\.([A-Za-z0-9_]+)"),
 }
 UI_NAME = re.compile(r"(home|game|dock|float|fps|assistant|panel|sidebar|space|setting)", re.I)
 OEM_PERMISSION = re.compile(r"(oppo|oplus|coloros|heytap)", re.I)
@@ -82,7 +83,14 @@ def main():
                 hits[key].append({"file":str(p.relative_to(src)),"line":line,"match":match.group(0)[:120]})
     oem_perms=sorted(x for x in m["permissions"] if x and OEM_PERMISSION.search(x))
     core=[c for c in m["components"] if any(UI_NAME.search(c.get(k) or "") for k in ("name","targetActivity"))]
-    report={"name":a.name,"manifest":m,"oem_permissions":oem_perms,
+    layout_refs=[]
+    if src:
+        for p in source_files:
+            try: data=p.read_text(encoding="utf-8",errors="ignore")
+            except OSError: continue
+            for match in PATTERNS["layout_inflation"].finditer(data):
+                layout_refs.append({"file":str(p.relative_to(src)),"line":data.count("\n",0,match.start())+1,"layout":match.group(1)})
+    report={"name":a.name,"manifest":m,"oem_permissions":oem_perms,"layout_references":layout_refs,
             "ui_named_resources":sorted(ui_resources),"ui_related_components":core,
             "source_file_count":len(source_files),"source_hits":dict(hits),
             "limitations":["Static text/code matches are leads, not proof of runtime calls.",
@@ -98,6 +106,9 @@ def main():
     md += [f"- `{p}`" for p in oem_perms] or ["- None found."]
     md += ["","## UI-related manifest components",""]
     md += [f"- {c['type']}: `{c.get('name')}` → `{c.get('targetActivity') or ''}`; permission=`{c.get('permission') or ''}`; exported=`{c.get('exported') or ''}`" for c in core] or ["- None matched."]
+    md += ["","## Layout references from decompiled code",f"- {len(layout_refs)} references",""]
+    md += [f"- `{v['file']}:{v['line']}` → `res/layout/{v['layout']}.xml`" for v in layout_refs[:300]]
+    if len(layout_refs)>300: md += [f"- … {len(layout_refs)-300} more in JSON."]
     md += ["","## UI-named resource candidates",f"- {len(ui_resources)} files",""]
     md += [f"- `{x}`" for x in sorted(ui_resources)[:250]]
     if len(ui_resources)>250: md += [f"- … {len(ui_resources)-250} more; full list is in JSON."]
