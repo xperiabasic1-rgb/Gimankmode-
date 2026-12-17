@@ -24,7 +24,8 @@ The first milestone is partially complete because archive inventory, candidate c
 
 - Added `docs/ORIGINAL_APK_BASE_DECISION_MATRIX.md`: a weighted, evidence-gated comparison framework for choosing 10.41.21 versus 11.0.9. It explicitly prevents selection from raw version, APK size, DEX count, or static string counts alone. This is an analysis/process improvement; it does not increase implementation completion.
 
-- Added a read-only runtime inventory for the known Oplus Game Assistant, COSA, and Colorx packages and key declared components.
+- Enhanced the read-only Oplus runtime inventory to report each known component's fully qualified name, enabled state, exported flag, declared permission, process name, and activity-alias target where applicable. It still performs no service binding or private Binder calls.
+- Added a weighted evidence gate for choosing the original APK base; no candidate is selected from static counts alone.
 - Connected the inventory to the diagnostic screen. Package visibility and component declaration are explicitly not treated as proof of functional access.
 - Normalized GPU frequency samples reported in Hz, kHz, or MHz.
 - Added four JVM unit tests for GPU frequency conversion and invalid values.
@@ -44,7 +45,7 @@ The artifact is the diagnostic harness only. It is not a modified Oplus Game Ass
 
 ## Current blocker
 
-The original private APK archive was analyzed in earlier work, but its binary files are not currently available to the workspace or GitHub Actions. Do not restart the analysis or ask the user to upload the same archive again by default. Binary editing, repackaging, signing, and original-APK install testing cannot be honestly completed until the APK bytes are available through a user-controlled local/private route.
+The original private APK archive was analyzed in earlier work, but its binary files are not currently available to the workspace or GitHub Actions. The latest component-inventory source change has been committed, but a CI run for that commit has not yet been confirmed. Do not restart the analysis or ask the user to upload the same archive again by default. Binary editing, repackaging, signing, and original-APK install testing cannot be honestly completed until the APK bytes are available through a user-controlled local/private route.
 
 ## Next gates
 
