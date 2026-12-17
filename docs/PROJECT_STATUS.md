@@ -29,6 +29,9 @@ The current Android application in `app/` is a diagnostic harness only. It is no
 - Original-APK preservation blueprint added in `docs/ORIGINAL_APK_PORT_EXECUTION_BLUEPRINT.md`.
 - Original launcher path and feature/dependency ownership matrix added in `docs/ORIGINAL_UI_ENTRYPOINT_DEPENDENCY_MAP.md`.
 - New side-by-side comparison tool added: `tools/original_apk_compare.py`.
+- Added `tools/decoded_dependency_audit.py` to extract manifest component/permission data and trace high-value OEM/UI source references from decoded APK trees.
+- APK Analysis CI now has an apktool + JADX deep-decode stage for both Game Assistant candidates and optional COSA input; it emits per-candidate JSON/Markdown dependency audits when private APK inputs are available.
+- Deep-decode pipeline behavior and limitations documented in `docs/DEEP_DECODE_DEPENDENCY_AUDIT_PIPELINE.md`.
 - Comparison procedure documented in `docs/ORIGINAL_APK_BASE_COMPARISON.md`.
 - APK Analysis workflow updated to generate JSON and Markdown comparison reports when both private Game Assistant APK inputs are present.
 
@@ -61,7 +64,7 @@ Do not install both Game Assistant candidates together. Keep the proprietary APK
 
 ## Next engineering gates
 
-1. Complete the Application/launcher initialization trace and map core components to their required permissions.
+1. Run the new apktool/JADX decode pipeline with private APK inputs and complete the Application/launcher initialization trace and component-to-permission map.
 2. Decode and compare both APKs' resources and complete component/intent-filter metadata.
 3. Inspect original layouts, drawables, navigation resources, and owning Activity/Fragment/View classes.
 4. Map exact COSA/Oiface call sites, permission checks, and service binding behavior.
@@ -81,7 +84,7 @@ Do not install both Game Assistant candidates together. Keep the proprietary APK
 
 ## Current validation state
 
-Static archive analysis and the ColorOS runtime baseline exist. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
+Static archive analysis, a ColorOS runtime baseline, and an automated deep-decode/dependency-audit pipeline exist. The pipeline has been committed but has not yet processed the private APKs in CI. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
 
 ## Latest CI verification
 
