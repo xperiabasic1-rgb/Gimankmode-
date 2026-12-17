@@ -1,6 +1,6 @@
 package com.gimankmode
 
-import android.content.ComponentInfo
+import android.content.pm.ComponentInfo
 import android.content.Context
 import android.content.pm.PackageManager
 
