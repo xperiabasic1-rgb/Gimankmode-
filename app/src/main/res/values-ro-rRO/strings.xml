@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-FileCopyrightText: Chaldeaprjkt
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Game Space -->
+    <string name="settings_title">Spațiul de jocuri</string>
+    <string name="app_selector_label">Alege-ți numele</string>
+    <string name="in_game_preferences_title">Opțiuni în joc</string>
+    <string name="game_list_title">Bibliotecă</string>
+    <string name="app_search_title">Căutare</string>
+    <string name="add_game">Adaugă joc</string>
+    <string name="launch_game">Lansează jocul</string>
+    <!-- Quick start apps -->
+    <string name="quick_start_apps_title">Pornire rapidă a aplicațiilor</string>
+    <string name="quick_start_apps_summary">Selectați aplicațiile pentru lansare rapidă</string>
+    <!-- Auto brightness -->
+    <string name="auto_brightness_disabled_title">Dezactivează luminozitatea automată</string>
+    <string name="auto_brightness_disabled_summary">Păstrează luminozitatea setată în timpul jocului</string>
+    <!-- Three finger swipe -->
+    <string name="three_screenshot_disabled_summary">Dezactivare temporară a gestului cu trei degete-glisare în joc</string>
+    <string name="three_screenshot_disabled_title">Dezactivează gestul de trei degete</string>
+    <!-- Stay awake -->
+    <string name="stay_awake_title">Menține ecranul activ</string>
+    <string name="stay_awake_summary">Păstrează ecranul treaz în joc</string>
+    <!-- Lock gesture -->
+    <string name="lock_gesture_title">Blochează gesturile</string>
+    <string name="lock_gesture_summary">Dezactivează gesturile ecranului în timpul jocului</string>
+    <!-- Suppress full screen intent -->
+    <string name="suppress_fullscreen_intent_title">Blocare eveniment pe tot ecranul</string>
+    <string name="suppress_fullscreen_intent_summary">Împiedică apariția evenimentelor pe tot ecranul, cum ar fi apelurile primite în timpul jocului</string>
+    <!-- Per app settings -->
+    <string name="per_app_title">Configurare joc</string>
+    <string name="per_app_mode_title">Mod preferat</string>
+    <string name="per_app_angle_title">Utilizează ANGLE (experimental)</string>
+    <string name="per_app_unregister">Elimină %1$s din bibliotecă</string>
+    <!-- Disable ADB debugging -->
+    <string name="adb_disabled_title">Dezactivează depanarea USB</string>
+    <string name="adb_disabled_summary">Dezactivați temporar depanarea USB ADB în timpul jocului</string>
+    <!-- Ringer Mode -->
+    <string name="in_game_calls_title">Mod apel</string>
+    <string name="in_game_calls_no_action">Nicio acțiune</string>
+    <string name="in_game_calls_auto_answer">Răspuns automat</string>
+    <string name="in_game_calls_auto_reject">Respingere automată</string>
+    <string name="in_game_calls_received_number">Apel primit de la %1$s</string>
+    <string name="in_game_calls_rejected_number">Apel respins de la %1$s</string>
+    <!-- Danmaku Notification Mode -->
+    <string name="danmaku_notification_mode_title">Mod notificări Danmaku</string>
+    <string name="danmaku_notification_mode_summary">Arată notificarea ca și comentariile de tip glonț aka glonț cât timp jocul este activ</string>
+    <!-- Gamespace opacity -->
+    <string name="gamespace_menu_opacity_title">Opacitate pentru meniul suprapus</string>
+    <!-- Bypass charging -->
+    <string name="bypass_charge_enabled_title">Ignoră încărcarea</string>
+    <string name="bypass_charge_enabled_summary">Activare încărcare bypass în timpul jocului</string>
+    <!-- Call overlay -->
+    <string name="call_overlay_enabled_title">Apel suprapus</string>
+    <string name="call_overlay_enabled_summary">Afișați suprapunerea minimă a apelurilor pentru a răspunde/respinge apelurile</string>
+    <!-- Ringer Mode Options -->
+    <string name="ringer_mode_title">Mod sonerie</string>
+    <string name="ringer_mode_silent">Silențios</string>
+    <string name="ringer_mode_vibrate">Vibrații</string>
+    <string name="ringer_mode_normal">Normal</string>
+    <string name="ringer_mode_no_change">Nu schimba</string>
+    <!-- Refresh rate lock -->
+    <string name="refresh_rate_lock_title">Blocarea ratei de reîmprospătare</string>
+    <string name="refresh_rate_lock_none">Fără blocare</string>
+    <string name="refresh_rate_lock_entry"><xliff:g id="rate" example="120">%1$d</xliff:g> Hz</string>
+    <!-- Game Mode Labels -->
+    <string name="game_mode_unsupported">Necompatibil</string>
+    <string name="game_mode_balanced">Echilibru</string>
+    <string name="game_mode_performance">Performanță</string>
+    <string name="game_mode_battery">Baterie</string>
+    <!-- Game Panel -->
+    <string name="save">Salvează</string>
+    <string name="panel_options">Opțiuni panou</string>
+    <string name="brightness_slider">Glisor Luminozitate</string>
+    <string name="fps_graph">Grafic FPS</string>
+    <string name="selected_tiles">Tilele selectate</string>
+    <string name="available_tiles">Parcele disponibile</string>
+    <string name="drag_tiles_here">Trage dalele aici</string>
+    <string name="all_tiles_added">Toate piesele adăugate</string>
+    <string name="fps_stats">min %1$d %2$d Amax %3$d</string>
+    <!-- Tile Labels -->
+    <string name="tile_danmaku">Danmaku</string>
+    <string name="tile_stay_awake">Menține ecranul activ</string>
+    <string name="tile_wifi">Wi-Fi</string>
+    <string name="tile_dnd">DND</string>
+    <string name="tile_fps_info">Info FPS</string>
+    <string name="tile_auto_rotate">Rotire automată</string>
+    <string name="tile_boost_memory">Impulsionează memoria</string>
+    <string name="tile_settings">Setări</string>
+    <string name="tile_airplane_mode">Mod avion</string>
+    <string name="tile_bluetooth">Bluetooth</string>
+    <string name="tile_mobile_data">Date mobile</string>
+    <string name="tile_touch_boost">Accelerare la atingere</string>
+    <string name="tile_flashlight">Lanternă</string>
+    <string name="tile_dark_mode">Mod întunecat</string>
+    <string name="tile_location">Locaţie</string>
+    <string name="tile_battery_saver">Economisire baterie</string>
+    <string name="tile_hotspot">Punct de acces</string>
+    <string name="tile_nfc">NFC</string>
+    <string name="tile_night_light">Lumină de noapte</string>
+    <string name="tile_aod">Afișare permanentă</string>
+    <string name="tile_data_saver">Economizor de date</string>
+    <string name="tile_color_inversion">Inversare culoare</string>
+    <string name="tile_color_correction">Corecție culoare</string>
+    <string name="tile_reduce_brightness">Reduce luminozitatea</string>
+    <string name="tile_one_handed">O singură mână</string>
+    <string name="tile_heads_up">Atenționări</string>
+    <string name="tile_auto_sync">Sincronizare automată</string>
+    <string name="tile_camera_privacy">Cameră</string>
+    <string name="tile_mic_privacy">Microfon</string>
+    <string name="tile_work_profile">Profil de serviciu</string>
+    <string name="tile_usb_tether">USB Tethering</string>
+    <string name="tile_dream">Economizor de ecran</string>
+    <string name="tile_reading_mode">Mod lectură</string>
+    <string name="tile_power_share">Distribuire energie</string>
+    <string name="tile_caffeine">Caffeine</string>
+    <string name="tile_vpn">VPN</string>
+    <string name="tile_cast">Transmite</string>
+    <string name="tile_profiles">Profiluri</string>
+    <string name="tile_smart_pixels">Pixeli inteligenți</string>
+    <string name="tile_screen_record">Înregistrare ecran</string>
+    <string name="tile_screenshot">Captură ecran</string>
+    <string name="tile_refresh_rate_lock">Frecvența de reîmprospătare</string>
+    <!-- Icon Idle Opacity -->
+    <string name="icon_idle_opacity_title">Opacitate pictogramă inactivă</string>
+    <!-- Auto DND -->
+    <string name="auto_dnd_title">Auto Nu deranja</string>
+    <string name="auto_dnd_summary">Activează automat DND în timpul jocului și restaurează când este terminat</string>
+    <!-- Controller Mapper -->
+    <string name="mapper_press_button">Apăsați un buton de pe controlerul sau tastatura\u2026</string>
+    <string name="mapper_add_point">Adaugă punct apăsare</string>
+    <string name="mapper_delete_point">Șterge punctul de atingere</string>
+    <string name="mapper_map_controls">Comenzi hartă</string>
+    <!-- Content Descriptions (Accessibility) -->
+    <string name="cd_reject">Respinge</string>
+    <string name="cd_accept">Acceptă</string>
+    <string name="cd_caller_photo">Fotografie apelant</string>
+    <string name="cd_dismiss">Renunţaţi</string>
+    <string name="cd_edit_tiles">Editare dale</string>
+    <string name="cd_collapse">Restrânge</string>
+    <string name="cd_expand">Extinde</string>
+    <!-- Game Optimization -->
+    <string name="game_optimization_title">Lansare optimizare</string>
+    <string name="game_memory_management_title">Managementul memoriei inteligente</string>
+    <string name="game_memory_management_summary">Șterge automat aplicațiile de fundal la lansarea jocurilor</string>
+    <string name="game_cache_management_title">Gestionare cache</string>
+    <string name="game_cache_management_summary">Optimizează cache-ul jocului pentru o încărcare mai rapidă</string>
+    <string name="game_memory_boosted">Memorie amplificată</string>
+    <!-- Game auto-detect -->
+    <string name="auto_game_detect_title">Detectare automată a jocurilor</string>
+    <string name="auto_game_detect_summary">Adaugă automat aplicațiile marcate ca jocuri de către dezvoltatorul lor</string>
+    <!-- Pulse bass haptics -->
+    <string name="pulse_bass_haptics_disabled_title">Dezactivare haptics puls bas</string>
+    <string name="pulse_bass_haptics_disabled_summary">Dezactivează automat bass haptics dacă este activat</string>
+</resources>

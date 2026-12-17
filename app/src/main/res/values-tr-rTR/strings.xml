@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-FileCopyrightText: Chaldeaprjkt
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Game Space -->
+    <string name="settings_title">Oyun Alanı</string>
+    <string name="app_selector_label">Oyununu seç</string>
+    <string name="in_game_preferences_title">Oyun içi seçenekleri</string>
+    <string name="game_list_title">Arşiv</string>
+    <string name="app_search_title">Ara</string>
+    <string name="add_game">Oyun ekle</string>
+    <string name="launch_game">Oyunu başlat</string>
+    <!-- Quick start apps -->
+    <string name="quick_start_apps_title">Hızlı Başlangıç Uygulamaları</string>
+    <string name="quick_start_apps_summary">Hızlı başlatmak için uygulamaları seçin</string>
+    <!-- Auto brightness -->
+    <string name="auto_brightness_disabled_title">Otomatik parlaklığı devre dışı bırak</string>
+    <string name="auto_brightness_disabled_summary">Oyun içindeyken parlaklığı sabit tutun</string>
+    <!-- Three finger swipe -->
+    <string name="three_screenshot_disabled_summary">Oyundayken üç parmakla kaydırma hareketini geçici olarak devre dışı bırakın</string>
+    <string name="three_screenshot_disabled_title">Üç parmakla kaydırma hareketini devre dışı bırak</string>
+    <!-- Stay awake -->
+    <string name="stay_awake_title">Uyanık kal</string>
+    <string name="stay_awake_summary">Oyundayken ekranı uyanık tutun</string>
+    <!-- Lock gesture -->
+    <string name="lock_gesture_title">Hareketi kilitle</string>
+    <string name="lock_gesture_summary">Oyun içindeyken ekran hareketlerini devre dışı bırak</string>
+    <!-- Suppress full screen intent -->
+    <string name="suppress_fullscreen_intent_title">Tam ekran etkinliğini engelle</string>
+    <string name="suppress_fullscreen_intent_summary">Oyun içindeyken gelen aramalar gibi tam ekran etkinliklerinin görünmesini engelleyin</string>
+    <!-- Per app settings -->
+    <string name="per_app_title">Oyunu yapılandır</string>
+    <string name="per_app_mode_title">Tercih edilen mod</string>
+    <string name="per_app_angle_title">ANGLE kullan (deneysel)</string>
+    <string name="per_app_unregister">%1$s arşivden kaldır</string>
+    <!-- Disable ADB debugging -->
+    <string name="adb_disabled_title">USB hata ayıklamasını devre dışı bırak</string>
+    <string name="adb_disabled_summary">Oyun sırasında USB ADB hata ayıklamasını geçici olarak devre dışı bırakın</string>
+    <!-- Ringer Mode -->
+    <string name="in_game_calls_title">Çağrı modu</string>
+    <string name="in_game_calls_no_action">Eylem yok</string>
+    <string name="in_game_calls_auto_answer">Otomatik cevaplama</string>
+    <string name="in_game_calls_auto_reject">Otomatik reddet</string>
+    <string name="in_game_calls_received_number">%1$s kullanıcısından gelen arama</string>
+    <string name="in_game_calls_rejected_number">%1$s kullanıcısından gelen arama</string>
+    <!-- Danmaku Notification Mode -->
+    <string name="danmaku_notification_mode_title">Danmaku Bildirim modu</string>
+    <string name="danmaku_notification_mode_summary">Oyun aktifken danmaku bullet yorumları olarak bildirim göster</string>
+    <!-- Gamespace opacity -->
+    <string name="gamespace_menu_opacity_title">Arayüz menüsü şeffaflığı</string>
+    <!-- Bypass charging -->
+    <string name="bypass_charge_enabled_title">Baypas şarj</string>
+    <string name="bypass_charge_enabled_summary">Oyun oynarken baypas şarjı etkinleştir</string>
+    <!-- Call overlay -->
+    <string name="call_overlay_enabled_title">Arama katmanı</string>
+    <string name="call_overlay_enabled_summary">Aramaları yanıtlamak/reddetmek için minimal arama katmanını göster</string>
+    <!-- Ringer Mode Options -->
+    <string name="ringer_mode_title">Zil sesi modu</string>
+    <string name="ringer_mode_silent">Sessiz</string>
+    <string name="ringer_mode_vibrate">Titreşim</string>
+    <string name="ringer_mode_normal">Normal</string>
+    <string name="ringer_mode_no_change">Değiştirme</string>
+    <!-- Refresh rate lock -->
+    <string name="refresh_rate_lock_title">Refresh rate lock</string>
+    <string name="refresh_rate_lock_none">No lock</string>
+    <string name="refresh_rate_lock_entry"><xliff:g id="rate" example="120">%1$d</xliff:g> Hz</string>
+    <!-- Game Mode Labels -->
+    <string name="game_mode_unsupported">Desteklenmiyor</string>
+    <string name="game_mode_balanced">Dengeli</string>
+    <string name="game_mode_performance">Performans</string>
+    <string name="game_mode_battery">Pil</string>
+    <!-- Game Panel -->
+    <string name="save">Kaydet</string>
+    <string name="panel_options">Panel seçenekleri</string>
+    <string name="brightness_slider">Parlaklık kaydırıcısı</string>
+    <string name="fps_graph">FPS Grafiği</string>
+    <string name="selected_tiles">Seçili Karolar</string>
+    <string name="available_tiles">Mevcut Karolar</string>
+    <string name="drag_tiles_here">Kutucukları buraya sürükleyin</string>
+    <string name="all_tiles_added">Tüm kutucuklar eklendi</string>
+    <string name="fps_stats">en az %1$d | ort %2$d | en çok %3$d</string>
+    <!-- Tile Labels -->
+    <string name="tile_danmaku">Danmaku</string>
+    <string name="tile_stay_awake">Uyanık kal</string>
+    <string name="tile_wifi">Wi-Fi</string>
+    <string name="tile_dnd">DND</string>
+    <string name="tile_fps_info">FPS bilgisi</string>
+    <string name="tile_auto_rotate">Otomatik Döndür</string>
+    <string name="tile_boost_memory">Belleği Güçlendir</string>
+    <string name="tile_settings">Ayarlar</string>
+    <string name="tile_airplane_mode">Uçak Modu</string>
+    <string name="tile_bluetooth">Bluetooth</string>
+    <string name="tile_mobile_data">Mobil veri</string>
+    <string name="tile_touch_boost">Dokunmatik Hızlandırma</string>
+    <string name="tile_flashlight">El feneri</string>
+    <string name="tile_dark_mode">Koyu Mod</string>
+    <string name="tile_location">Konum</string>
+    <string name="tile_battery_saver">Pil Tasarrufu</string>
+    <string name="tile_hotspot">Erişim noktası</string>
+    <string name="tile_nfc">NFC</string>
+    <string name="tile_night_light">Gece Işığı</string>
+    <string name="tile_aod">Her zaman açık ekran</string>
+    <string name="tile_data_saver">Veri tasarrufu</string>
+    <string name="tile_color_inversion">Renkleri Tersine Çevir</string>
+    <string name="tile_color_correction">Renk Düzeltme</string>
+    <string name="tile_reduce_brightness">Parlaklığı Azalt</string>
+    <string name="tile_one_handed">Tek el modu</string>
+    <string name="tile_heads_up">Bildirim pencereleri</string>
+    <string name="tile_auto_sync">Otomatik Senkronizasyon</string>
+    <string name="tile_camera_privacy">Kamera</string>
+    <string name="tile_mic_privacy">Mikrofon</string>
+    <string name="tile_work_profile">İş Profili</string>
+    <string name="tile_usb_tether">USB İnternet Paylaşımı</string>
+    <string name="tile_dream">Ekran Koruyucu</string>
+    <string name="tile_reading_mode">Okuma Modu</string>
+    <string name="tile_power_share">Güç Paylaşımı</string>
+    <string name="tile_caffeine">Kafein</string>
+    <string name="tile_vpn">VPN</string>
+    <string name="tile_cast">Yansıt</string>
+    <string name="tile_profiles">Profiller</string>
+    <string name="tile_smart_pixels">Akıllı Pikseller</string>
+    <string name="tile_screen_record">Ekran Kaydı</string>
+    <string name="tile_screenshot">Ekran görüntüsü</string>
+    <string name="tile_refresh_rate_lock">Refresh rate</string>
+    <!-- Icon Idle Opacity -->
+    <string name="icon_idle_opacity_title">Boşta simge opaklığı</string>
+    <!-- Auto DND -->
+    <string name="auto_dnd_title">Otomatik Rahatsız Etme Modu</string>
+    <string name="auto_dnd_summary">Oyun sırasında otomatik olarak Rahatsız Etme modunu etkinleştir ve çıkınca geri yükle</string>
+    <!-- Controller Mapper -->
+    <string name="mapper_press_button">Oyun kumandanızda veya klavyenizde bir tuşa basın\u2026</string>
+    <string name="mapper_add_point">Dokunma noktası ekle</string>
+    <string name="mapper_delete_point">Dokunma noktasını sil</string>
+    <string name="mapper_map_controls">Kontrolleri eşle</string>
+    <!-- Content Descriptions (Accessibility) -->
+    <string name="cd_reject">Reddet</string>
+    <string name="cd_accept">Kabul et</string>
+    <string name="cd_caller_photo">Arayan Fotoğrafı</string>
+    <string name="cd_dismiss">Kapat</string>
+    <string name="cd_edit_tiles">Karoları Düzenle</string>
+    <string name="cd_collapse">Daralt</string>
+    <string name="cd_expand">Genişlet</string>
+    <!-- Game Optimization -->
+    <string name="game_optimization_title">Başlatma Optimizasyonu</string>
+    <string name="game_memory_management_title">Akıllı Bellek Yönetimi</string>
+    <string name="game_memory_management_summary">Oyunlar başlatılırken arka plan uygulamalarını otomatik olarak temizler</string>
+    <string name="game_cache_management_title">Önbellek Yönetimi</string>
+    <string name="game_cache_management_summary">Daha hızlı yükleme süreleri için oyun önbelleğini optimize eder</string>
+    <string name="game_memory_boosted">Bellek artırıldı</string>
+    <!-- Game auto-detect -->
+    <string name="auto_game_detect_title">Otomatik oyun algılama</string>
+    <string name="auto_game_detect_summary">Geliştiricisi tarafından oyun olarak işaretlenmiş uygulamaları otomatik olarak ekle</string>
+    <!-- Pulse bass haptics -->
+    <string name="pulse_bass_haptics_disabled_title">Nabız bas titreşimlerini devre dışı bırak</string>
+    <string name="pulse_bass_haptics_disabled_summary">Etkinse nabız bas titreşimlerini otomatik olarak devre dışı bırak</string>
+</resources>
