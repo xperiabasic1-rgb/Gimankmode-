@@ -4,7 +4,7 @@
 Explore compatibility of the original Oplus Game Assistant experience with AOSP-based Android ROMs. The goal is to adapt the original stack where feasible, not merely reproduce its appearance.
 
 ## Initial environment
-- Target platform: AOSP-based ROM, Android 13+ (including later releases through Android 17 where supported); exact device and ROM remain to be confirmed.
+- Target platform: AOSP-based ROM, Android 17 is the first validation target. Android 13+ remains the intended compatibility range; exact device and ROM build remain to be confirmed.
 - Root solution: KernelSU.
 - Build system: GitHub Actions.
 
