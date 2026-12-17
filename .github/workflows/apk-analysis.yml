@@ -13,6 +13,7 @@ on:
       - "tools/decoded_dependency_audit.py"
       - "tools/native_elf_audit.py"
       - "tools/export_installed_oplus_apks.sh"
+      - "tools/verify_private_apk_inputs.sh"
       - "tests/**"
       - ".github/workflows/apk-analysis.yml"
 
