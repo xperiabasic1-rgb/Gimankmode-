@@ -24,7 +24,6 @@ android {
         }
         getByName("release") {
             isDebuggable = true
-            signingConfig = signingConfigs.getByName("platform")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
