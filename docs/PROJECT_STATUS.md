@@ -21,7 +21,7 @@ The current Android application in `app/` is a diagnostic harness only. It is no
 
 ## Completed evidence and tooling
 
-- User reattached the private source archive `0.zip`; its four APKs are mounted and have been rechecked locally.
+- A prior analysis of the private `0.zip` archive is preserved in the repository reports. The archive itself is not currently available to the build runner or this workspace.
 - Side-by-side manifest/resource/asset/native-library and targeted FPS symbol findings are documented in `docs/ORIGINAL_APK_ARCHIVE_RECHECK_2026-12-17.md`.
 - Both Game Assistant candidates declare package `com.oplus.games`, min SDK 33, target SDK 36, and `business.GameSpaceApplication`.
 - Original FPS assistant classes and COSA FPS/GPU API declarations identified.
@@ -92,10 +92,15 @@ Do not install both Game Assistant candidates together. Keep the proprietary APK
 
 ## Current validation state
 
-Static archive analysis, a ColorOS runtime baseline, and an automated deep-decode/dependency-audit pipeline exist. The pipeline and regression tests have been committed. The newest CI run has not yet been confirmed, and the private APKs have not yet been processed by this pipeline. The new static audit stages are committed, but their test and artifact results remain unverified until a successful Actions run. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
+Prior static archive analysis, a ColorOS runtime baseline, and an automated deep-decode/dependency-audit pipeline exist. The analysis reports are retained, but the original APK binaries are not currently present in the workspace or CI input folder. The latest confirmed CI run passed the Python regression tests but skipped APK inventory/decode because no private APK inputs were present. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
 
 ## Latest CI verification
 
-- APK Analysis workflow run #9 completed successfully, including Python syntax validation for all four analysis scripts.
-- That workflow run occurred before the archive recheck and skipped the comparison because its public runner had no private APK inputs. It did not analyze these newly reattached files.
+- The latest confirmed APK Analysis workflow run completed successfully and passed four regression tests for the dependency-audit tools.
+- That run skipped APK inventory, comparison, decompilation, and native audits because `input/apks/` contained no private APK binaries.
 - The current Android debug APK build remains the diagnostic harness. It must not be presented as a testable original-Oplus port.
+
+
+## Continuation note — 2026-12-17
+
+The user has already uploaded the source archive multiple times in earlier conversations and cannot upload it again at present. Do not ask for another upload as the default next step and do not restart the analysis. Continue using the retained archive findings and repository reports. Work that can be completed from those findings may proceed; binary-dependent steps (editing original DEX/resources, rebuilding, signing, and install validation) must remain explicitly blocked until the APK bytes are available through another user-controlled route. Do not claim a successful original-APK port or present the diagnostic harness as the product.
