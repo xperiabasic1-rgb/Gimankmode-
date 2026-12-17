@@ -3,7 +3,6 @@ package com.gimankmode
 import android.app.GameManager
 import android.app.NotificationManager
 import android.content.Context
-import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
