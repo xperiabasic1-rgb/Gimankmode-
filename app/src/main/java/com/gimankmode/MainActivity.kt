@@ -210,8 +210,8 @@ class MainActivity : Activity() {
             "No matching OEM packages were visible to this app. This does not prove the services are absent."
         } else matches.joinToString("\n")
         apiStatus.text = probeFrameworkClasses()
-        aospStatus.text = AospCapabilityProbe.inspect(this).joinToString("\\n\\n") { item ->
-            "${item.state}  ${item.name}\\n${item.detail}"
+        aospStatus.text = AospCapabilityProbe.inspect(this).joinToString("\n\n") { item ->
+            "${item.state}  ${item.name}\n${item.detail}"
         }
 
         serviceStatus.text = "Reading Android service registry…"
