@@ -40,6 +40,12 @@ jobs:
             --input input/apks \
             --output reports/apk-inventory.json
 
+      - name: Extract manifests and component map
+        run: |
+          python3 tools/apk_manifest_report.py \
+            --input input/apks \
+            --output reports/apk-manifests.json
+
       - name: Upload inventory report
         if: always()
         uses: actions/upload-artifact@v4
