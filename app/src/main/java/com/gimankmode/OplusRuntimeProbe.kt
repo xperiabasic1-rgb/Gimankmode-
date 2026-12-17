@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 
 /**
- * Read-only inventory of the Oplus package/component contract discovered during
- * static analysis. It never binds services or invokes private Binder methods.
+ * Read-only inventory of Oplus package/component names discovered in static
+ * analysis. It does not bind services or invoke private Binder transactions.
  */
 object OplusRuntimeProbe {
     private data class Target(
@@ -17,24 +17,12 @@ object OplusRuntimeProbe {
     private val targets = listOf(
         Target(
             "com.oplus.games",
-            listOf(
-                "business.module.game.GameDockService",
-                "business.module.game.GameSpaceInterfaceService",
-                "business.module.game.FloatWindowManagerService",
-                "business.module.game.GameEventService"
-            ),
-            listOf(
-                "business.module.desktop.JumpSpaceActivity",
-                "com.oplus.assistant.activity.StartActivity"
-            )
+            listOf("GameDockService", "GameSpaceInterfaceService", "FloatWindowManagerService", "GameEventService"),
+            listOf("JumpSpaceActivity", "StartActivity")
         ),
         Target(
             "com.oplus.cosa",
-            listOf(
-                "com.oplus.cosa.service.COSAService",
-                "com.oplus.cosa.service.GameDaemonService",
-                "com.oplus.cosa.service.HyperBoostService"
-            ),
+            listOf("COSAService", "GameDaemonService", "HyperBoostService"),
             emptyList()
         ),
         Target("com.oplus.colorx", emptyList(), emptyList())
@@ -47,8 +35,7 @@ object OplusRuntimeProbe {
             val info = try {
                 pm.getPackageInfo(
                     target.packageName,
-                    PackageManager.GET_SERVICES or PackageManager.GET_ACTIVITIES or
-                        PackageManager.GET_RECEIVERS or PackageManager.GET_PROVIDERS
+                    PackageManager.GET_SERVICES or PackageManager.GET_ACTIVITIES
                 )
             } catch (_: PackageManager.NameNotFoundException) {
                 null
@@ -61,31 +48,27 @@ object OplusRuntimeProbe {
             } else {
                 val services = info.services.orEmpty().map { it.name }.toSet()
                 val activities = info.activities.orEmpty().map { it.name }.toSet()
-                val serviceLines = target.expectedServices.map { name ->
-                    componentLine("SERVICE", name, name in services)
+                val serviceLines = target.expectedServices.map { simpleName ->
+                    componentLine("SERVICE", simpleName, services.any { it == simpleName || it.endsWith(".$simpleName") })
                 }
-                val activityLines = target.expectedActivities.map { name ->
-                    componentLine("ACTIVITY", name, name in activities)
+                val activityLines = target.expectedActivities.map { simpleName ->
+                    componentLine("ACTIVITY", simpleName, activities.any { it == simpleName || it.endsWith(".$simpleName") })
                 }
-                val version = info.versionName ?: "unknown"
-                val enabled = info.applicationInfo?.enabled ?: false
                 buildString {
                     append(target.packageName)
                     append("\nPACKAGE: INSTALLED · version ")
-                    append(version)
+                    append(info.versionName ?: "unknown")
                     append(" · app enabled=")
-                    append(enabled)
+                    append(info.applicationInfo?.enabled ?: false)
                     if (serviceLines.isNotEmpty() || activityLines.isNotEmpty()) {
                         append("\n")
                         append((serviceLines + activityLines).joinToString("\n"))
                     }
                 }
             }
-        } + "\n\nInventory only: declared components are not proof that Android permits launch/bind, nor that required Oplus framework/native dependencies exist."
+        } + "\n\nInventory only: declared components are not proof that Android permits launch/bind or that required Oplus framework/native dependencies exist."
     }
 
-    private fun componentLine(kind: String, name: String, present: Boolean): String {
-        val shortName = name.substringAfterLast('.')
-        return "${if (present) "DECLARED" else "NOT DECLARED"}  $kind  $shortName"
-    }
+    private fun componentLine(kind: String, name: String, present: Boolean): String =
+        "${if (present) "DECLARED" else "NOT DECLARED"}  $kind  $name"
 }
