@@ -52,3 +52,19 @@ bash tools/verify_private_apk_inputs.sh
 It checks each APK ZIP, prints its SHA-256, and reads package/minimum/target SDK metadata with `aapt`. It writes `verification-report.txt` in the private export directory by default. This is a local integrity and identity check; it does not establish that an APK is compatible with AOSP or that it matches either archived Game Assistant candidate.
 
 If Termux cannot find `aapt`, add the Android build-tools directory containing `aapt` to PATH. Do not install or patch anything based only on this report.
+
+## Run the full local static audit
+
+From the repository root in Termux, after exporting the APKs, run:
+
+```sh
+bash tools/analyze_private_export.sh
+```
+
+The runner first verifies ZIP integrity, package identity, and SHA-256, then creates separate inventory and manifest JSON reports for each exported package under:
+
+```
+/sdcard/Download/GimankMode-private-input/reports/
+```
+
+It analyzes the installed base and split APK files individually. The output is evidence about the installed build only; it does not select between the previously archived Game Assistant candidates and does not prove that proprietary services will work on AOSP. Keep the APKs and reports private.
