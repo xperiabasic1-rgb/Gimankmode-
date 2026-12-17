@@ -11,6 +11,7 @@ on:
       - "tools/binder_aidl_scan.py"
       - "tools/original_apk_compare.py"
       - "tools/decoded_dependency_audit.py"
+      - "tests/**"
       - ".github/workflows/apk-analysis.yml"
 
 permissions:
