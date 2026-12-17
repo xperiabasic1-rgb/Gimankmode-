@@ -73,3 +73,14 @@ COSA declares multiple Oplus-protected permissions and is a significant service 
 5. Build a private, re-signed compatibility experiment only after the manifest/signature implications are understood.
 
 No modified or installable GimankMode APK has been produced by this recheck. The existing diagnostic harness is not the product APK.
+
+
+## Launcher entry point
+
+Both APKs expose the same launcher alias set, all targeting `business.module.desktop.JumpSpaceActivity`:
+
+- `com.oplus.assistant.activity.StartActivity` is enabled and is the active launcher entry.
+- `SpeedUpStartActivity`, `GameManagerStartActivity`, `WelfareAStartActivity`, and `WelfareBStartActivity` are disabled by default.
+- `WelfareBStartActivity` additionally declares the OEM-protected `oppo.permission.OPPO_COMPONENT_SAFE`.
+
+This gives the port a concrete original entry point to preserve. It does not mean the target Activity can launch on AOSP: its initialization path may still require Oplus framework services, permissions, providers, or COSA.
