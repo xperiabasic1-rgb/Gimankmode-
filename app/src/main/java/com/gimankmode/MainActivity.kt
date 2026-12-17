@@ -1,7 +1,6 @@
 package com.gimankmode
 
 import android.app.Activity
-import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.provider.Settings
 import android.app.AlertDialog
@@ -122,6 +121,7 @@ class MainActivity : Activity() {
         val sample = telemetrySampler.sampleCpu()
         cpuStatus.text = sample.utilizationPercent?.let { "CPU  " + String.format(java.util.Locale.US, "%.1f", it) + "%" } ?: "CPU  —"
         telemetryState.text = "Source: " + sample.source + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
+        updateGameSession()
     }
 
     private fun showGamePicker() {
@@ -169,8 +169,8 @@ class MainActivity : Activity() {
             try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() }
             catch (_: Exception) { pkg }
         } ?: "No game selected"
-        gameStatus.text = "$label\\n" + state.detail +
-            if (!state.hasAccess) "\\nTap GRANT USAGE ACCESS, then enable GimankMode." else ""
+        gameStatus.text = "$label\n" + state.detail +
+            if (!state.hasAccess) "\nTap GRANT USAGE ACCESS, then enable GimankMode." else ""
     }
 
     private fun section(title: String, body: String) {
