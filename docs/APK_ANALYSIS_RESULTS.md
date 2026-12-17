@@ -103,3 +103,19 @@ The ELF dependency graph and vendor symbol requirements have not yet been inspec
 The original Game Assistant depends on a coordinated stack: the `com.oplus.games` app, COSA services, Oplus/Oppo permission definitions, and vendor-facing components. KernelSU root access alone cannot supply these missing APIs, Binder services, permission definitions, native libraries, or vendor implementations.
 
 No game optimization or OEM feature is marked compatible yet.
+
+
+## Native ELF dependency scan
+
+A first-pass ELF64 dynamic-section scan was run on all 35 packaged native libraries. All 35 are ELF64 little-endian AArch64 (machine 183), matching the archive's ARM64 ABI.
+
+The scan found the following Oplus-specific native dependencies in Colorx:
+
+- `libgisbridge.so` → `vendor.oplus.hardware.gameinference-V1-ndk.so`
+- `libcolorx.so` → `libocenter.so`, `libostatslog.so`, and `ocenter-aidl-cpp.so`
+
+These are not generic NDK libraries. In particular, the vendor game-inference HAL dependency is direct evidence that at least part of Colorx relies on an Oplus vendor implementation. Copying the APK and its bundled libraries to a generic AOSP ROM will not create that HAL or the related system services.
+
+Other dependencies include standard Android platform libraries such as `libbinder.so`, `libbinder_ndk.so`, `libui.so`, `libnativewindow.so`, `libEGL.so`, and `libneuralnetworks.so`. The presence of a standard library name does not guarantee ABI or linker-namespace compatibility on every Android build.
+
+This is dependency-name inspection only; imported/undefined symbol resolution, linker namespace visibility, SELinux access, and runtime loading still need verification.
