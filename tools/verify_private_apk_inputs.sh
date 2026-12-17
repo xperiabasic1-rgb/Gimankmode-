@@ -47,13 +47,13 @@ mkdir -p "$(dirname "$REPORT")"
       echo "ZIP_INTEGRITY: OK"
       echo "SHA256: $(sha256sum "$apk" | awk '{print $1}')"
       badging="$(aapt dump badging "$apk" 2>&1 || true)"
-      package_line="$(printf '%s\\n' "$badging" | grep -m1 "^package:" || true)"
+      package_line="$(printf '%s\n' "$badging" | grep -m1 "^package:" || true)"
       if [[ -z "$package_line" ]]; then
         echo "PACKAGE_METADATA: UNAVAILABLE"
         failures=$((failures + 1))
       else
         echo "$package_line"
-        actual_package="$(printf '%s\\n' "$package_line" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+        actual_package="$(printf '%s\n' "$package_line" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
         if [[ "$actual_package" != "$package" ]]; then
           echo "PACKAGE_IDENTITY: MISMATCH (expected $package, got ${actual_package:-unknown})"
           failures=$((failures + 1))
@@ -61,8 +61,8 @@ mkdir -p "$(dirname "$REPORT")"
           echo "PACKAGE_IDENTITY: MATCH"
         fi
       fi
-      printf '%s\\n' "$badging" | grep -m1 "^sdkVersion:" || true
-      printf '%s\\n' "$badging" | grep -m1 "^targetSdkVersion:" || true
+      printf '%s\n' "$badging" | grep -m1 "^sdkVersion:" || true
+      printf '%s\n' "$badging" | grep -m1 "^targetSdkVersion:" || true
     done
     if [[ -f "$dir/package-version.txt" ]]; then
       echo "Installed package version note:"
