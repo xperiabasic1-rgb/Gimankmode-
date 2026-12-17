@@ -33,6 +33,10 @@ The current Android application in `app/` is a diagnostic harness only. It is no
 - Corrected regex escaping in the audit rules so whitespace, package names, and Java call syntax are matched as intended.
 - Extended the audit to connect decompiled `R.layout.*` references back to candidate original XML layouts.
 - Added `tests/test_decoded_dependency_audit.py` for layout references, OEM call-site patterns, and manifest extraction; CI now runs these regression tests.
+- Added `tools/native_elf_audit.py` to inspect ARM64 ELF metadata, direct `DT_NEEDED` dependencies, SONAMEs, and undefined symbols without executing native code.
+- Added native ELF reports to the private APK decode workflow for both Game Assistant candidates and optional COSA.
+- Added `tests/test_native_elf_audit.py` and documented the method in `docs/NATIVE_DEPENDENCY_ANALYSIS.md`.
+- Fixed the CI validation step's YAML block syntax after adding the regression test command.
 - APK Analysis CI now has an apktool + JADX deep-decode stage for both Game Assistant candidates and optional COSA input; it emits per-candidate JSON/Markdown dependency audits when private APK inputs are available.
 - CI syntax validation and unit-test steps now run on analysis workflow changes and test-file changes.
 - Deep-decode pipeline behavior and limitations documented in `docs/DEEP_DECODE_DEPENDENCY_AUDIT_PIPELINE.md`.
@@ -88,7 +92,7 @@ Do not install both Game Assistant candidates together. Keep the proprietary APK
 
 ## Current validation state
 
-Static archive analysis, a ColorOS runtime baseline, and an automated deep-decode/dependency-audit pipeline exist. The pipeline and regression tests have been committed. The newest CI run has not yet been confirmed, and the private APKs have not yet been processed by this pipeline. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
+Static archive analysis, a ColorOS runtime baseline, and an automated deep-decode/dependency-audit pipeline exist. The pipeline and regression tests have been committed. The newest CI run has not yet been confirmed, and the private APKs have not yet been processed by this pipeline. The new static audit stages are committed, but their test and artifact results remain unverified until a successful Actions run. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
 
 ## Latest CI verification
 
