@@ -20,6 +20,7 @@ Explore compatibility of the original Oplus Game Assistant experience with AOSP-
 - Android 13+ is the minimum product target.
 - Real-time CPU, GPU, and per-game FPS telemetry is a core requirement; see `docs/REALTIME_TELEMETRY.md`.
 - CPU utilization is sampled live from aggregate `/proc/stat` counters, read-only, at approximately one-second intervals.
+- CPU frequency is optionally read from standard readable cpufreq sysfs nodes; it is shown as unavailable when the kernel does not expose a readable source.
 - GPU and per-game FPS remain `N/A`; no trustworthy provider has been verified yet.
 - User can select an installed launchable app and grant Android Usage Access for foreground-session event detection. This is session identification only, not FPS attribution.
 - Overlay and game controls are not implemented or validated yet.
