@@ -1,34 +1,36 @@
 # GimankMode
 
-**Project goal:** investigate and adapt the original Oplus Game Assistant experience for AOSP-based Android ROMs, rather than building a generic game overlay with a similar appearance.
+**GimankMode is a compatibility port of the original Oplus Game Assistant APK for AOSP-based ROMs.** The original Oplus app remains the product/UI source of truth. The project must preserve its home screen, game-side assistant, resources, navigation, and original feature flows wherever technically and legally possible; it is not a generic assistant rebuilt from scratch.
 
 ## Current state
 
-The repository currently contains an Android diagnostic application and GitHub Actions build workflows. The diagnostic app inventories visible OEM-related packages and Android services, and can request a root identity check after the user taps the button.
+The repository currently contains a diagnostic Android harness, APK inspection tools, and GitHub Actions workflows. The harness is for engineering diagnostics only; it is not the GimankMode product UI and must not be mistaken for an original Oplus port.
 
-**This is not yet an Oplus Game Assistant port.** No proprietary Oplus API, Binder service, native library, or game optimization feature is assumed to work until it has been identified and tested.
+The supplied APK archive has been statically inspected. A read-only runtime probe has also been collected from the user's ColorOS 17 environment on Redmi Note 10 Pro (`sweet`). The initial Game Assistant base (10.41.21 vs 11.0.9) is not yet selected, original UI/resource inventory is incomplete, and no modified original APK has been confirmed to install and launch.
 
-## Engineering principles
+## Non-negotiable engineering rules
 
-1. Preserve the original Oplus user experience where technically and legally possible.
-2. Separate portable Android functionality from Oplus/ColorOS-specific integrations.
-3. Use explicit capability checks; never treat the presence of root as proof that an OEM framework is available.
-4. Keep initial diagnostics read-only. Any future privileged operation must have a narrow purpose, explicit user consent, and a safe failure path.
-5. Do not redistribute proprietary APKs or libraries without the necessary rights.
+1. Preserve original Oplus UI, resources, and interaction flows; do not replace them with a newly designed lookalike.
+2. Keep OEM service calls behind narrow compatibility adapters.
+3. Classify features as portable, adaptable, OEM-dependent, or unavailable on each tested build.
+4. Keep initial telemetry read-only and show unavailable when a real source is not verified.
+5. Distinguish measured game FPS from frame-insertion target FPS and display refresh rate.
+6. Do not guess Binder transactions or invoke undocumented performance/thermal/GPU setters.
+7. Do not commit proprietary APKs or native libraries to the public repository without redistribution rights.
 
 ## Build
 
-Open **Actions → Build GimankMode** and download the **GimankMode-debug** artifact after a successful run.
+Open **Actions → Build GimankMode** and download the **GimankMode-debug** artifact after a successful run. This artifact is currently the diagnostic harness, not an Oplus port.
 
 ## Repository map
 
-- app/ — Android diagnostic application.
-- .github/workflows/build.yml — debug APK build.
-- .github/workflows/apk-analysis.yml — metadata inventory for supplied APKs.
-- tools/ — APK inspection utilities.
-- docs/ — project status, preliminary findings, and architecture notes.
-- input/apks/ — local analysis input location; proprietary APKs are not committed.
+- `app/` — Android diagnostic harness only.
+- `.github/workflows/build.yml` — debug APK build.
+- `.github/workflows/apk-analysis.yml` — metadata inventory for privately supplied APKs.
+- `tools/` — APK inspection and read-only device probe utilities.
+- `docs/` — static APK analysis, runtime baseline, compatibility map, and original APK port blueprint.
+- `input/apks/` — private/local analysis input location; proprietary APKs are not committed.
 
 ## Next milestone
 
-Re-run the APK inventory and inspect manifests, package identities, signing certificates, DEX references, native dependencies, and service/API call sites. Then classify each feature as portable, adaptable, OEM-dependent, or unavailable on a given AOSP build.
+Compare Game Assistant 10.41.21 and 11.0.9, select one initial base using manifest/DEX/resource/native/signature evidence, then map the original UI screens and service calls before producing an installability-only modified-original-APK experiment.
