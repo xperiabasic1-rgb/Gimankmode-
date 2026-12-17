@@ -11,6 +11,10 @@ on:
       - "gradle.properties"
       - ".github/workflows/build.yml"
 
+concurrency:
+  group: gimankmode-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
