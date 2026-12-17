@@ -52,8 +52,9 @@ jobs:
 
       - name: Scan Binder and AIDL references when decompiled sources are provided
         run: |
-          python3 tools/binder_aidl_scan.py \\
-            --input input/decompiled \\
+          mkdir -p input/decompiled
+          python3 tools/binder_aidl_scan.py \
+            --input input/decompiled \
             --output reports/binder-aidl-map.json
 
       - name: Upload inventory report
