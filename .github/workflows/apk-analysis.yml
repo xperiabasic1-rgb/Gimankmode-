@@ -12,6 +12,7 @@ on:
       - "tools/original_apk_compare.py"
       - "tools/decoded_dependency_audit.py"
       - "tools/native_elf_audit.py"
+      - "tools/export_installed_oplus_apks.sh"
       - "tests/**"
       - ".github/workflows/apk-analysis.yml"
 
@@ -45,6 +46,7 @@ jobs:
         run: |
           python3 -m py_compile tools/apk_inventory.py tools/apk_manifest_report.py tools/binder_aidl_scan.py tools/original_apk_compare.py tools/decoded_dependency_audit.py tools/native_elf_audit.py tests/test_decoded_dependency_audit.py tests/test_native_elf_audit.py
           python3 -m unittest discover -s tests -v
+          bash -n tools/export_installed_oplus_apks.sh
 
       - name: Install APK decode and DEX analysis tools
         if: hashFiles('input/apks/OplusGames.apk') != '' && hashFiles('input/apks/base.apk') != ''
