@@ -126,9 +126,9 @@ class MainActivity : Activity() {
         val gpuLoad = gpu.loadPercent?.let { "$it%" } ?: "N/A"
         val gpuClock = gpu.frequencyMhz?.let { "$it MHz" } ?: "N/A"
         telemetryState.text = "CPU " + frequency + " · " + sample.status +
-            "\\nGPU load: $gpuLoad · clock: $gpuClock" +
-            "\\nGPU source: " + gpu.source + " · " + gpu.status +
-            "\\nFPS: N/A · no verified per-game frame source"
+            "\nGPU load: $gpuLoad · clock: $gpuClock" +
+            "\nGPU source: " + gpu.source + " · " + gpu.status +
+            "\nFPS: N/A · no verified per-game frame source"
         updateGameSession()
     }
 
