@@ -1,7 +1,6 @@
 package com.gimankmode
 
 import java.io.File
-import java.util.Locale
 
 /**
  * Best-effort, read-only GPU telemetry.
