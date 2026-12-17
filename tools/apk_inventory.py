@@ -48,8 +48,8 @@ def main() -> int:
     root = pathlib.Path(args.input)
     apks = sorted(root.glob("*.apk")) if root.exists() else []
     if not apks:
-        print(f"No APK files found in {root}; nothing to analyze.", file=sys.stderr)
-        return 2
+        print(f"No APK files found in {root}; skipping inventory.", file=sys.stderr)
+        return 0
     results = []
     for apk in apks:
         print(f"Inspecting {apk.name} ...")
