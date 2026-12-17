@@ -35,6 +35,7 @@ class MainActivity : Activity() {
     private var selectedGamePackage: String? = null
 
     private val telemetrySampler = TelemetrySampler()
+    private val gpuTelemetrySampler = GpuTelemetrySampler()
     private val telemetryHandler = Handler(Looper.getMainLooper())
     private val telemetryTick = object : Runnable {
         override fun run() { updateTelemetry(); telemetryHandler.postDelayed(this, 1000L) }
@@ -68,7 +69,7 @@ class MainActivity : Activity() {
         section("DEVICE", Build.MANUFACTURER + " " + Build.MODEL + "\nAndroid " +
             Build.VERSION.RELEASE + " · SDK " + Build.VERSION.SDK_INT + "\nBuild: " + Build.DISPLAY)
         cpuStatus = text("CPU  —", 24f, 0xFFFFFFFF.toInt())
-        telemetryState = text("GPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source", 13f, 0xFFB7BAC3.toInt())
+        telemetryState = text("GPU: probing read-only sysfs…\nFPS: N/A · no verified per-game frame source", 13f, 0xFFB7BAC3.toInt())
         val telemetryCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(14), dp(16), dp(16))
@@ -77,7 +78,7 @@ class MainActivity : Activity() {
         telemetryCard.addView(text("LIVE TELEMETRY", 11f, 0xFF8EAFFF.toInt()).apply { typeface = Typeface.DEFAULT_BOLD })
         telemetryCard.addView(cpuStatus, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
         telemetryCard.addView(telemetryState, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        telemetryCard.addView(text("CPU utilization is sampled read-only from Linux /proc/stat. GPU and FPS remain unavailable until a trustworthy source is verified.", 11f, 0xFF9699A2.toInt()).apply { setPadding(0, dp(10), 0, 0) })
+        telemetryCard.addView(text("CPU uses /proc/stat. GPU reads only known sysfs nodes when exposed by the kernel. FPS is not inferred from display refresh rate.", 11f, 0xFF9699A2.toInt()).apply { setPadding(0, dp(10), 0, 0) })
         content.addView(telemetryCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
 
         gameStatus = text("No game selected.", 14f, 0xFFE7E7EA.toInt())
@@ -111,7 +112,7 @@ class MainActivity : Activity() {
             setOnClickListener { checkRoot() }
         }, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(8) })
         content.addView(text(
-            "Early development build. CPU utilization is live; GPU, per-game FPS, overlay, and game controls are not implemented yet. No system settings are changed and no game optimization is applied.",
+            "Engineering diagnostic build, not the original Oplus UI port. CPU and any exposed GPU sysfs values are read-only; per-game FPS, overlay, and game controls are not implemented. No performance settings are changed.",
             12f, 0xFF9699A2.toInt()
         ).apply { setPadding(0, dp(18), 0, 0) })
         setContentView(scroll)
@@ -121,7 +122,13 @@ class MainActivity : Activity() {
         val sample = telemetrySampler.sampleCpu()
         cpuStatus.text = sample.utilizationPercent?.let { "CPU  " + String.format(java.util.Locale.US, "%.1f", it) + "%" } ?: "CPU  —"
         val frequency = sample.frequencySummary ?: "frequency N/A"
-        telemetryState.text = "CPU " + frequency + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
+        val gpu = gpuTelemetrySampler.sample()
+        val gpuLoad = gpu.loadPercent?.let { "$it%" } ?: "N/A"
+        val gpuClock = gpu.frequencyMhz?.let { "$it MHz" } ?: "N/A"
+        telemetryState.text = "CPU " + frequency + " · " + sample.status +
+            "\\nGPU load: $gpuLoad · clock: $gpuClock" +
+            "\\nGPU source: " + gpu.source + " · " + gpu.status +
+            "\\nFPS: N/A · no verified per-game frame source"
         updateGameSession()
     }
 
