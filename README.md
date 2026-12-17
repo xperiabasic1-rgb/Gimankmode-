@@ -2,6 +2,10 @@
 
 **GimankMode is a compatibility port of the original Oplus Game Assistant APK for AOSP-based ROMs.** The original Oplus app is the product/UI source of truth. Preserve its home screen, game-side assistant, resources, navigation, and feature flows wherever technically possible; do not rebuild a generic lookalike.
 
+## Progress
+
+See [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) for the milestone-weighted estimate. Current end-to-end estimate: **15%**; the original APK base is not selected and no modified original APK has been built.
+
 ## Current state
 
 The repository contains a diagnostic Android harness, APK inspection tools, and GitHub Actions workflows. The harness is for engineering diagnostics only, not the product UI.
