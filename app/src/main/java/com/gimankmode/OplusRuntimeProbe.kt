@@ -38,13 +38,13 @@ object OplusRuntimeProbe {
                     PackageManager.GET_SERVICES or PackageManager.GET_ACTIVITIES
                 )
             } catch (_: PackageManager.NameNotFoundException) {
-                null
+                return@joinToString "${target.packageName}\nPACKAGE: NOT FOUND (or hidden by package visibility)"
             } catch (_: SecurityException) {
-                null
+                return@joinToString "${target.packageName}\nPACKAGE: BLOCKED · package query denied"
             }
 
             if (info == null) {
-                "${target.packageName}\nPACKAGE: NOT VISIBLE / NOT INSTALLED"
+                "${target.packageName}\nPACKAGE: UNKNOWN"
             } else {
                 val services = info.services.orEmpty().map { it.name }.toSet()
                 val activities = info.activities.orEmpty().map { it.name }.toSet()
