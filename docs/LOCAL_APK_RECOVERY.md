@@ -39,3 +39,16 @@ The APK analysis workflow currently expects the two archived candidates under `i
 - Root access is used only to read protected package paths.
 - No Binder calls, performance tuning, thermal changes, or GPU controls are performed.
 - If KernelSU denies access, stop; do not change system permissions just to force the export.
+
+
+## Verify the exported files
+
+After export, run the verification helper:
+
+```sh
+bash tools/verify_private_apk_inputs.sh
+```
+
+It checks each APK ZIP, prints its SHA-256, and reads package/minimum/target SDK metadata with `aapt`. It writes `verification-report.txt` in the private export directory by default. This is a local integrity and identity check; it does not establish that an APK is compatible with AOSP or that it matches either archived Game Assistant candidate.
+
+If Termux cannot find `aapt`, add the Android build-tools directory containing `aapt` to PATH. Do not install or patch anything based only on this report.
