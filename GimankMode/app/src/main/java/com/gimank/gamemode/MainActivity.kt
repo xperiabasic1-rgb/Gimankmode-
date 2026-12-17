@@ -2,65 +2,233 @@ package com.gimank.gamemode
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.widget.*
+import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
+    private lateinit var testLog: TextView
+
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
         val uri = data?.data ?: return
         if (request != 7 || result != RESULT_OK) return
-        contentResolver.openInputStream(uri)?.use { input -> mascotFile().outputStream().use { input.copyTo(it) } }
+        contentResolver.openInputStream(uri)?.use { input ->
+            mascotFile().outputStream().use { output -> input.copyTo(output) }
+        }
         recreate()
     }
 
-    override fun onCreate(s: Bundle?) {
-        super.onCreate(s)
-        val box = LinearLayout(this).apply {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = Color.rgb(12, 15, 24)
+        window.navigationBarColor = Color.rgb(12, 15, 24)
+        window.decorView.systemUiVisibility = 0
+
+        val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setBackgroundColor(DARK)
-            setPadding(dp(32), dp(32), dp(32), dp(32))
+            setBackgroundColor(Color.rgb(12, 15, 24))
+            setPadding(dp(18), dp(14), dp(18), dp(28))
         }
-        box.addView(TextView(this).apply { text = "GIMANK MODE"; textSize = 32f; setTextColor(ACCENT); gravity = Gravity.CENTER })
-        fun add(t: String, on: Boolean, f: () -> Unit) =
-            box.addView(button(t, on) { f() }, LinearLayout.LayoutParams(-1, dp(56)).apply { topMargin = dp(16) })
-        add("AKTIFKAN PANEL", true) {
+
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
+        brand.addView(text("GIMANK", 27f, Color.WHITE, true))
+        brand.addView(text("MODE  /  GAMING ASSISTANT", 11f, ACCENT, true))
+        top.addView(brand)
+        val mascot = mascotView()
+        if (mascot != null) {
+            top.addView(mascot, LinearLayout.LayoutParams(dp(62), dp(62)).apply { leftMargin = dp(12) })
+        } else {
+            top.addView(text("GM", 22f, Color.WHITE, true).apply {
+                gravity = Gravity.CENTER
+                background = shape(Color.rgb(28, 47, 83), dp(22))
+            }, LinearLayout.LayoutParams(dp(58), dp(58)))
+        }
+        page.addView(top)
+
+        val hero = card(Color.rgb(19, 31, 55), dp(22)).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+        }
+        hero.addView(text("SELAMAT DATANG", 12f, Color.rgb(135, 180, 255), true))
+        hero.addView(text("Main lebih fokus.\nPantau pengalaman gaming-mu.", 21f, Color.WHITE, true).apply {
+            setPadding(0, dp(8), 0, dp(6))
+        })
+        hero.addView(text("Dashboard GimankMode untuk perangkat Android.", 12f, Color.LTGRAY))
+        page.addView(hero, margin(top = 18))
+
+        val panelTitle = sectionTitle("KONTROL PANEL", "Kelola overlay game")
+        page.addView(panelTitle, margin(top = 22, bottom = 10))
+
+        val activate = actionButton("▶   AKTIFKAN PANEL", true)
+        page.addView(activate, LinearLayout.LayoutParams(-1, dp(54)))
+        activate.setOnClickListener {
             Root.run("appops set $packageName SYSTEM_ALERT_WINDOW allow") { ok, _ ->
                 runOnUiThread {
-                    if (ok) startForegroundService(Intent(this, PanelService::class.java))
-                    else Toast.makeText(this, "Akses root ditolak. Izinkan di KernelSU.", Toast.LENGTH_LONG).show()
+                    if (ok) {
+                        startForegroundService(Intent(this, PanelService::class.java))
+                        Toast.makeText(this, "Panel GimankMode diaktifkan", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this, "Akses root ditolak. Izinkan GimankMode di KernelSU.", Toast.LENGTH_LONG).show()
+                    }
                 }
             }
         }
-        add("MATIKAN", false) { stopService(Intent(this, PanelService::class.java)) }
-        val log = TextView(this).apply { setTextColor(android.graphics.Color.LTGRAY); textSize = 11f; setTextIsSelectable(true) }
-        add("TES FITUR", false) {
-            log.text = "mengetes..."
-            kotlin.concurrent.thread {
-                val report = listOf(
-                    "id",
-                    "cmd notification set_dnd off",
-                    "cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors",
-                    "cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage",
-                    "dumpsys SurfaceFlinger --timestats -enable",
-                    "dumpsys SurfaceFlinger --timestats -dump -maxlayers 1 | grep totalFrames",
-                    "settings get secure accessibility_display_inversion_enabled",
-                    "settings get system peak_refresh_rate"
-                ).joinToString("\n\n") { val r = Root.exec(it); "[${if (r.first) "OK" else "GAGAL"}] $it\n${r.second.take(200)}" }
-                runOnUiThread { log.text = report }
-            }
+
+        val secondary = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val stop = actionButton("MATIKAN", false)
+        val choose = actionButton("PILIH MASKOT", false)
+        secondary.addView(stop, LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(6) })
+        secondary.addView(choose, LinearLayout.LayoutParams(0, dp(48), 1f).apply { leftMargin = dp(6) })
+        page.addView(secondary, margin(top = 10))
+        stop.setOnClickListener {
+            stopService(Intent(this, PanelService::class.java))
+            Toast.makeText(this, "Panel dihentikan", Toast.LENGTH_SHORT).show()
         }
-        box.addView(log, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
-        for (i in 0 until box.childCount) box.getChildAt(i).apply {
-            alpha = 0f; translationY = dp(30).toFloat()
-            animate().alpha(1f).translationY(0f).setStartDelay(i * 90L).setDuration(350)
+        choose.setOnClickListener {
+            startActivityForResult(
+                Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"),
+                7
+            )
         }
-        add("PILIH MASKOT", false) {
-            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), 7)
+
+        page.addView(sectionTitle("DEVICE OVERVIEW", "Informasi perangkat"), margin(top = 24, bottom = 10))
+        val device = card(Color.rgb(22, 26, 38), dp(18)).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(15), dp(16), dp(15))
         }
-        mascotView()?.let { box.addView(it, 0, LinearLayout.LayoutParams(dp(140), dp(140)).apply { bottomMargin = dp(12) }) }
-        setContentView(ScrollView(this).apply { isFillViewport = true; setBackgroundColor(DARK); addView(box) })
+        device.addView(text("${Build.MANUFACTURER} ${Build.MODEL}", 16f, Color.WHITE, true))
+        device.addView(text("Android ${Build.VERSION.RELEASE}  •  SDK ${Build.VERSION.SDK_INT}", 12f, Color.LTGRAY).apply {
+            setPadding(0, dp(5), 0, dp(12))
+        })
+        val metrics = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        metrics.addView(metric("FPS", "Belum diukur"), LinearLayout.LayoutParams(0, -2, 1f))
+        metrics.addView(metric("CPU / GPU", "Belum diukur"), LinearLayout.LayoutParams(0, -2, 1f))
+        metrics.addView(metric("RAM", "Belum diukur"), LinearLayout.LayoutParams(0, -2, 1f))
+        device.addView(metrics)
+        device.addView(text("Metrik akan ditampilkan saat sumber pembacaan tersedia. Tidak memakai angka simulasi.", 10f, Color.GRAY).apply {
+            setPadding(0, dp(12), 0, 0)
+        })
+        page.addView(device)
+
+        page.addView(sectionTitle("TOOLS", "Pemeriksaan dan personalisasi"), margin(top = 24, bottom = 10))
+        val toolsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val test = actionButton("▦   TES FITUR", false)
+        val info = actionButton("⚙   INFO APLIKASI", false)
+        toolsRow.addView(test, LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(6) })
+        toolsRow.addView(info, LinearLayout.LayoutParams(0, dp(48), 1f).apply { leftMargin = dp(6) })
+        page.addView(toolsRow)
+        info.setOnClickListener {
+            Toast.makeText(this, "GimankMode • Universal Gaming Assistant", Toast.LENGTH_SHORT).show()
+        }
+
+        testLog = text("Hasil tes fitur akan muncul di sini.", 11f, Color.LTGRAY).apply {
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            background = shape(Color.rgb(20, 24, 34), dp(14))
+            setTextIsSelectable(true)
+        }
+        page.addView(testLog, margin(top = 10))
+        test.setOnClickListener { runFeatureTest() }
+
+        page.addView(text("GIMANKMODE  •  BUILT FOR ANDROID", 10f, Color.GRAY, true).apply {
+            gravity = Gravity.CENTER
+            setPadding(0, dp(26), 0, 0)
+        })
+
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            clipToPadding = false
+            addView(page)
+        }
+        setContentView(scroll)
+        page.alpha = 0f
+        page.translationY = dp(16).toFloat()
+        page.animate().alpha(1f).translationY(0f).setDuration(300).start()
     }
+
+    private fun runFeatureTest() {
+        testLog.text = "Menjalankan pemeriksaan..."
+        thread {
+            val commands = listOf(
+                "id",
+                "cmd notification set_dnd off",
+                "cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors",
+                "cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage",
+                "dumpsys SurfaceFlinger --timestats -enable",
+                "dumpsys SurfaceFlinger --timestats -dump -maxlayers 1 | grep totalFrames",
+                "settings get secure accessibility_display_inversion_enabled",
+                "settings get system peak_refresh_rate"
+            )
+            val report = commands.joinToString("\n\n") { command ->
+                val result = Root.exec(command)
+                "[${if (result.first) "OK" else "GAGAL"}] $command\n${result.second.take(200)}"
+            }
+            runOnUiThread { testLog.text = report }
+        }
+    }
+
+    private fun text(value: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+        text = value
+        textSize = size
+        setTextColor(color)
+        typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
+    }
+
+    private fun card(color: Int, radius: Int) = LinearLayout(this).apply {
+        background = shape(color, radius)
+    }
+
+    private fun shape(color: Int, radius: Int) = GradientDrawable().apply {
+        setColor(color)
+        cornerRadius = radius.toFloat()
+    }
+
+    private fun actionButton(label: String, primary: Boolean) = TextView(this).apply {
+        text = label
+        gravity = Gravity.CENTER
+        textSize = 13f
+        typeface = Typeface.create("sans-serif", Typeface.BOLD)
+        setTextColor(Color.WHITE)
+        background = if (primary) {
+            GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Color.rgb(35, 119, 255), Color.rgb(27, 83, 211))).apply {
+                cornerRadius = dp(16).toFloat()
+            }
+        } else shape(Color.rgb(29, 34, 48), dp(15))
+        isClickable = true
+        isFocusable = true
+        setOnTouchListener { view, event ->
+            if (event.action == android.view.MotionEvent.ACTION_DOWN) view.animate().scaleX(.98f).scaleY(.98f).setDuration(80).start()
+            if (event.action == android.view.MotionEvent.ACTION_UP || event.action == android.view.MotionEvent.ACTION_CANCEL) {
+                view.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+            }
+            false
+        }
+    }
+
+    private fun sectionTitle(title: String, subtitle: String) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        addView(text(title, 12f, Color.rgb(125, 169, 245), true))
+        addView(text(subtitle, 11f, Color.GRAY).apply { setPadding(0, dp(3), 0, 0) })
+    }
+
+    private fun metric(title: String, value: String) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(8), dp(9), dp(4), dp(9))
+        background = shape(Color.rgb(31, 38, 54), dp(11))
+        addView(text(title, 10f, Color.rgb(151, 184, 239), true))
+        addView(text(value, 10f, Color.WHITE).apply { setPadding(0, dp(4), 0, 0) })
+    }
+
+    private fun margin(top: Int = 0, bottom: Int = 0) =
+        LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(top); bottomMargin = dp(bottom) }
 }
