@@ -120,7 +120,8 @@ class MainActivity : Activity() {
     private fun updateTelemetry() {
         val sample = telemetrySampler.sampleCpu()
         cpuStatus.text = sample.utilizationPercent?.let { "CPU  " + String.format(java.util.Locale.US, "%.1f", it) + "%" } ?: "CPU  —"
-        telemetryState.text = "Source: " + sample.source + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
+        val frequency = sample.frequencySummary ?: "frequency N/A"
+        telemetryState.text = "CPU " + frequency + " · " + sample.status + "\nGPU: N/A · no verified provider\nFPS: N/A · no verified per-game frame source"
         updateGameSession()
     }
 
