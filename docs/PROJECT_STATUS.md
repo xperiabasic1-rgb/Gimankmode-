@@ -27,6 +27,7 @@ The current Android application in `app/` is a diagnostic harness only. It is no
 - Original FPS assistant classes and COSA FPS/GPU API declarations identified.
 - User's read-only device probe collected and documented in `docs/COLOROS17_RUNTIME_BASELINE.md`.
 - Original-APK preservation blueprint added in `docs/ORIGINAL_APK_PORT_EXECUTION_BLUEPRINT.md`.
+- Original launcher path and feature/dependency ownership matrix added in `docs/ORIGINAL_UI_ENTRYPOINT_DEPENDENCY_MAP.md`.
 - New side-by-side comparison tool added: `tools/original_apk_compare.py`.
 - Comparison procedure documented in `docs/ORIGINAL_APK_BASE_COMPARISON.md`.
 - APK Analysis workflow updated to generate JSON and Markdown comparison reports when both private Game Assistant APK inputs are present.
@@ -60,13 +61,14 @@ Do not install both Game Assistant candidates together. Keep the proprietary APK
 
 ## Next engineering gates
 
-1. Decode and compare both APKs' resources and complete component/intent-filter metadata.
-2. Inspect original layouts, drawables, navigation resources, and owning Activity/Fragment/View classes.
-3. Map exact COSA/Oiface call sites, permission checks, and service binding behavior.
-4. Capture original UI and in-game panel behavior on ColorOS.
-5. Select one original APK base only after evidence review.
-6. Build an installability-only modified-original-APK experiment; do not claim feature support yet.
-7. Validate portable read-only CPU/GPU/FPS sources independently, then repeat on the selected AOSP ROM.
+1. Complete the Application/launcher initialization trace and map core components to their required permissions.
+2. Decode and compare both APKs' resources and complete component/intent-filter metadata.
+3. Inspect original layouts, drawables, navigation resources, and owning Activity/Fragment/View classes.
+4. Map exact COSA/Oiface call sites, permission checks, and service binding behavior.
+5. Capture original UI and in-game panel behavior on ColorOS.
+6. Select one original APK base only after evidence review.
+7. Build an installability-only modified-original-APK experiment; do not claim feature support yet.
+8. Validate portable read-only CPU/GPU/FPS sources independently, then repeat on the selected AOSP ROM.
 
 ## Evidence and safety rules
 
