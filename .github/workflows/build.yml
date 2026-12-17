@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -8,13 +10,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o GimankMode4.zip
-      - run: gradle -p GimankMode assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Build debug APK
+        run: gradle -p GimankMode assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: GimankMode-apk
           path: GimankMode/app/build/outputs/apk/debug/*.apk
