@@ -38,6 +38,9 @@ jobs:
       - name: Add build tools to PATH
         run: echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
 
+      - name: Validate analysis tool syntax
+        run: python3 -m py_compile tools/apk_inventory.py tools/apk_manifest_report.py tools/binder_aidl_scan.py tools/original_apk_compare.py
+
       - name: Run inventory when private APK inputs are present
         shell: bash
         run: |
