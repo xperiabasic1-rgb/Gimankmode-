@@ -22,7 +22,8 @@ Explore compatibility of the original Oplus Game Assistant experience with AOSP-
 - Both Game Assistant APKs declare package com.oplus.games but are distinct releases with substantial DEX overlap.
 - Game Assistant references COSA SDK and Oiface interfaces; COSA declares HyperBoost/Game SDK services and Oplus-defined permissions.
 - Colorx declares an Oplus-specific required device feature and protected provider/activity.
-- All supplied APKs contain ARM64 native libraries.
+- All supplied APKs contain ARM64 native libraries; the 35 packaged .so files scanned are ELF64 AArch64.
+- Colorx native libraries directly depend on Oplus-specific components, including vendor.oplus.hardware.gameinference-V1-ndk.so, libocenter.so, libostatslog.so, and ocenter-aidl-cpp.so.
 
 ## Next work
 1. Resolve DEX references into actual call sites and inspect service binding paths.
