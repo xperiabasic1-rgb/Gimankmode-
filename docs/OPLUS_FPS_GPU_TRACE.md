@@ -33,6 +33,20 @@ DEX strings in Game Assistant reference `com.oplus.cosa.COSASDKManager` operatio
 
 The names indicate both read and write/control operations exist. GimankMode's initial compatibility layer should only investigate and expose read-only telemetry. It must not call GPU-frequency setters or frame-insertion controls as part of telemetry.
 
+## Method-signature confirmation
+
+A minimal DEX class-data parser confirmed that these are declared methods, not just arbitrary log strings:
+
+- `ICOSASDKManager.getCurGpuFreq(String, int): long`
+- `ICOSASDKManager.getDefGpuFreq(String, int): long`
+- `ICOSASDKManager.getGpuFreqCtrlInfo(String): ArrayList`
+- `ICOSASDKManager.getFrameInsertFps(): int`
+- `ICOSASDKManager.getCurFpsFrameInsertEnable(int, int): boolean`
+- `FpsAssistantView.getWindowLayoutParam(): WindowManager.LayoutParams`
+- `FpsAssistantViewManager` / `FpsAssistantManager` declare view add/remove and presentation-setting methods.
+
+In COSA, the declared `DataReader` methods include `readGpuLoad(): float`, `readCurrentGpuFreq(): long`, and `readGpuFreqLimiter(): long[]`. `COSAExportedImpl` declares `getFrameInsertFps(): int` and `getCurFpsFrameInsertEnable(int, int): boolean`. This confirms the existence and return types of these APIs in the supplied DEX, but does not establish their runtime behavior or the underlying sysfs/vendor source.
+
 ## COSA-side FPS/GPU evidence
 
 In `COSA.apk` (package `com.oplus.cosa`, version `17.0.36`), DEX strings include:
