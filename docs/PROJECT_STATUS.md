@@ -71,3 +71,13 @@ The two Game Assistant APKs are alternatives with the same package name. Neither
 ## Current validation state
 
 Static analysis and the ColorOS runtime baseline exist. The initial APK base remains unselected. No modified original APK has yet been confirmed to install and launch, and no AOSP runtime validation has been completed.
+## Latest CI verification
+
+- APK Analysis workflow run #9 completed successfully, including Python syntax validation for all four analysis scripts.
+- The workflow correctly skipped the two-APK comparison because `input/apks/OplusGames.apk` and `input/apks/base.apk` are not present in the public repository workspace.
+- The uploaded report artifact therefore contains skip/input-required notices only; it is not a comparison result and does not select a base.
+- The current Android debug APK build remains the diagnostic harness. It must not be presented as a testable original-Oplus port.
+
+## Blocking input for the next build stage
+
+The original private archive `0.zip` is not mounted in the current working session. Reattach the original archive so the actual APK resources, binary manifest, DEX call sites, signing data, and native libraries can be inspected and the installability experiment can be built from the real original APK. Do not substitute a newly written lookalike UI.
