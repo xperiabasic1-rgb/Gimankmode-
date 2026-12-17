@@ -27,6 +27,7 @@ class MainActivity : Activity() {
     private lateinit var serviceStatus: TextView
     private lateinit var apiStatus: TextView
     private lateinit var aospStatus: TextView
+    private lateinit var runtimeStatus: TextView
     private lateinit var cpuStatus: TextView
     private lateinit var telemetryState: TextView
     private lateinit var gameStatus: TextView
@@ -100,6 +101,8 @@ class MainActivity : Activity() {
         sectionView("OPLUS FRAMEWORK API", apiStatus)
         aospStatus = text("AOSP capability scan not run yet.", 14f, 0xFFE7E7EA.toInt())
         sectionView("AOSP COMPATIBILITY", aospStatus)
+        runtimeStatus = text("Oplus component inventory not scanned yet.", 14f, 0xFFE7E7EA.toInt())
+        sectionView("OPLUS RUNTIME COMPONENTS", runtimeStatus)
         rootStatus = text("Root status has not been checked.", 14f, 0xFFE7E7EA.toInt())
         sectionView("KERNELSU / ROOT", rootStatus)
 
@@ -221,6 +224,7 @@ class MainActivity : Activity() {
         aospStatus.text = AospCapabilityProbe.inspect(this).joinToString("\n\n") { item ->
             "${item.state}  ${item.name}\n${item.detail}"
         }
+        runtimeStatus.text = OplusRuntimeProbe.inspect(this)
 
         serviceStatus.text = "Reading Android service registry…"
         Thread {
