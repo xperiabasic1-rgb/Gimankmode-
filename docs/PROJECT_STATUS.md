@@ -8,29 +8,31 @@ Explore compatibility of the original Oplus Game Assistant experience with AOSP-
 - Root solution: KernelSU.
 - Build system: GitHub Actions.
 
+## Completed
+- Diagnostic Android app scaffold builds successfully through GitHub Actions (debug artifact run 49936205618).
+- Initial diagnostic app inventories visible OEM-related packages and Android services, and checks root identity only after explicit user action.
+- Compatibility architecture documented in docs/COMPATIBILITY_ARCHITECTURE.md.
+- Supplied archive 0.zip inspected; first-pass manifest, DEX string, component, and native-library report committed in docs/APK_ANALYSIS_RESULTS.md.
+
 ## Current phase
-**Phase 0 complete: diagnostic application scaffold builds.**
+**Phase 1: dependency mapping and call-site verification.**
 
-- Android diagnostic app source is in the repository.
-- GitHub Actions debug build completed successfully on 2026-12-16.
-- Artifact: GimankMode-debug (workflow run 49936205618).
-- The app reports device/build details, visible OEM-related packages, filtered Android services, and root identity check on explicit user action.
-- Diagnostics do not change system settings or apply game optimizations.
-- Compatibility architecture is documented in docs/COMPATIBILITY_ARCHITECTURE.md.
+## Confirmed findings
+- Archive contains COSA 17.0.36, Colorx 17.0.31, Game Assistant 10.41.21, and another Game Assistant build 11.0.9.
+- Both Game Assistant APKs declare package com.oplus.games but are distinct releases with substantial DEX overlap.
+- Game Assistant references COSA SDK and Oiface interfaces; COSA declares HyperBoost/Game SDK services and Oplus-defined permissions.
+- Colorx declares an Oplus-specific required device feature and protected provider/activity.
+- All supplied APKs contain ARM64 native libraries.
 
-This build is a diagnostic scaffold, not an Oplus Game Assistant port. No Oplus feature is currently marked as working.
-
-## Next phase: original APK analysis
-1. Inspect manifests, package identities, SDK levels, permissions, exported components, and signing certificates.
-2. Compare overlapping APKs by classes, resources, and signing identity.
-3. Resolve DEX references into real call sites, including reflection and dynamic loading.
-4. Map Binder services, AIDL contracts, caller permissions, native dependencies, and vendor interfaces.
-5. Classify each feature as portable, adaptable, OEM-dependent, unverified, or out of scope.
-
-The original analysis archive (previously named 0.zip) is not currently present in the active workspace or repository. It must be supplied again before this phase can be completed. The archive should remain an analysis input; do not commit proprietary APKs unless redistribution rights are confirmed.
+## Next work
+1. Resolve DEX references into actual call sites and inspect service binding paths.
+2. Compare the two Game Assistant releases and identify the intended install set.
+3. Inspect native ELF dependencies and vendor symbol requirements.
+4. Map each feature to required packages, permissions, Binder services, and vendor interfaces.
+5. Implement only adapters supported by evidence and test on the confirmed target ROM/device.
 
 ## Important constraint
-KernelSU can grant privileged access when authorized, but it does not itself provide missing Oplus framework classes, Binder services, vendor libraries, HAL implementations, or device-specific interfaces.
+KernelSU can grant privileged access when authorized, but it does not itself provide missing Oplus framework classes, Binder services, permission definitions, vendor libraries, HAL implementations, or device-specific interfaces.
 
 ## Validation rule
-No feature is marked working until it has been built and tested on the confirmed target ROM/device. Package-name matches, static DEX strings, and successful root identity checks are not proof of feature compatibility.
+No feature is marked working until built and tested on the confirmed target ROM/device. Static DEX strings, package-name matches, and successful root identity checks are not proof of feature compatibility. Proprietary APKs are analysis inputs and are not committed to this repository.
