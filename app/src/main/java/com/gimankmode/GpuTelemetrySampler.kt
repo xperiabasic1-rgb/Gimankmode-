@@ -40,10 +40,7 @@ class GpuTelemetrySampler {
             raw.trim().removeSuffix("%").toIntOrNull()?.takeIf { it in 0..100 }
         }
         val frequencyEntry = readFirst(frequencyCandidates) { raw ->
-            raw.trim().toLongOrNull()?.takeIf { it > 0L }?.let { value ->
-                // Most devfreq nodes report Hz; KGSL gpuclk commonly reports Hz too.
-                if (value >= 100_000L) value / 1_000_000L else value
-            }
+            frequencyToMhz(raw)
         }
 
         val sources = listOfNotNull(loadEntry?.first, frequencyEntry?.first)
@@ -59,6 +56,16 @@ class GpuTelemetrySampler {
             source = if (sources.isEmpty()) "none" else sources.joinToString(),
             status = status
         )
+    }
+
+    internal fun frequencyToMhz(raw: String): Long? {
+        val value = raw.trim().toLongOrNull()?.takeIf { it > 0L } ?: return null
+        // Common Android drivers expose Hz, kHz, or already-normalized MHz.
+        return when {
+            value >= 100_000_000L -> value / 1_000_000L
+            value >= 100_000L -> value / 1_000L
+            else -> value
+        }.takeIf { it > 0L }
     }
 
     private fun <T : Any> readFirst(paths: List<String>, parse: (String) -> T?): Pair<String, T>? {
