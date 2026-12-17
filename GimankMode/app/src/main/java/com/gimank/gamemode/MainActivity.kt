@@ -2,12 +2,15 @@ package com.gimank.gamemode
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.view.View
 import android.widget.*
 import kotlin.concurrent.thread
@@ -45,27 +48,49 @@ class MainActivity : Activity() {
         brand.addView(text("GIMANK", 27f, Color.WHITE, true))
         brand.addView(text("MODE  /  GAMING ASSISTANT", 11f, ACCENT, true))
         top.addView(brand)
-        val mascot = mascotView()
-        if (mascot != null) {
-            top.addView(mascot, LinearLayout.LayoutParams(dp(62), dp(62)).apply { leftMargin = dp(12) })
-        } else {
-            top.addView(text("GM", 22f, Color.WHITE, true).apply {
-                gravity = Gravity.CENTER
-                background = shape(Color.rgb(28, 47, 83), dp(22))
-            }, LinearLayout.LayoutParams(dp(58), dp(58)))
-        }
+        top.addView(text("● READY", 11f, Color.rgb(119, 207, 157), true).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            background = shape(Color.rgb(25, 48, 43), dp(20))
+        })
         page.addView(top)
 
-        val hero = card(Color.rgb(19, 31, 55), dp(22)).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(18), dp(18), dp(18))
+        // The selected mascot is used as a dashboard wallpaper, never as a profile/avatar.
+        val hero = FrameLayout(this).apply {
+            background = shape(Color.rgb(19, 31, 55), dp(22))
+            clipToOutline = true
         }
-        hero.addView(text("SELAMAT DATANG", 12f, Color.rgb(135, 180, 255), true))
-        hero.addView(text("Main lebih fokus.\nPantau pengalaman gaming-mu.", 21f, Color.WHITE, true).apply {
-            setPadding(0, dp(8), 0, dp(6))
+        val wallpaper = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            alpha = 0.58f
+            val file = mascotFile()
+            if (file.exists()) {
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(file.path, bounds)
+                val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / 1200)
+                val options = BitmapFactory.Options().apply { inSampleSize = sample }
+                setImageBitmap(BitmapFactory.decodeFile(file.path, options))
+            }
+        }
+        hero.addView(wallpaper, FrameLayout.LayoutParams(-1, -1))
+        hero.addView(View(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                intArrayOf(Color.rgb(10, 15, 26), Color.argb(165, 10, 18, 34), Color.argb(65, 10, 18, 34))
+            )
+        }, FrameLayout.LayoutParams(-1, -1))
+        val heroContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), dp(20), dp(20), dp(20))
+        }
+        heroContent.addView(text("GAMING EXPERIENCE", 11f, Color.rgb(145, 190, 255), true))
+        heroContent.addView(text("Main lebih fokus.\\nPerforma dalam kendali.", 23f, Color.WHITE, true).apply {
+            setPadding(0, dp(9), 0, dp(8))
         })
-        hero.addView(text("Dashboard GimankMode untuk perangkat Android.", 12f, Color.LTGRAY))
-        page.addView(hero, margin(top = 18))
+        heroContent.addView(text("Dashboard GimankMode untuk perangkat Android.", 12f, Color.LTGRAY))
+        hero.addView(heroContent, FrameLayout.LayoutParams(-1, -1))
+        page.addView(hero, LinearLayout.LayoutParams(-1, dp(210)).apply { topMargin = dp(18) })
 
         val panelTitle = sectionTitle("KONTROL PANEL", "Kelola overlay game")
         page.addView(panelTitle, margin(top = 22, bottom = 10))
