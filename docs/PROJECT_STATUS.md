@@ -4,7 +4,7 @@
 Explore compatibility of the original Oplus Game Assistant experience with AOSP-based Android ROMs. The goal is to adapt the original stack where feasible, not merely reproduce its appearance.
 
 ## Initial environment
-- Target platform: AOSP-based ROM; exact device and ROM remain to be confirmed.
+- Target platform: AOSP-based ROM, Android 13+ (including later releases through Android 17 where supported); exact device and ROM remain to be confirmed.
 - Root solution: KernelSU.
 - Build system: GitHub Actions.
 
@@ -15,7 +15,12 @@ Explore compatibility of the original Oplus Game Assistant experience with AOSP-
 - Supplied archive 0.zip inspected; first-pass manifest, DEX string, component, and native-library report committed in docs/APK_ANALYSIS_RESULTS.md.
 
 ## Current phase
-**Phase 1: dependency mapping and call-site verification.**
+**Phase 2: AOSP adaptation and telemetry architecture.**
+
+- Android 13+ is the minimum product target.
+- Real-time CPU, GPU, and per-game FPS telemetry is a core requirement; see `docs/REALTIME_TELEMETRY.md`.
+- Telemetry must be source-verified and read-only. Unsupported metrics must display `N/A`, never fabricated values.
+- Live telemetry and overlay are not implemented or validated yet.
 
 ## Confirmed findings
 - Archive contains COSA 17.0.36, Colorx 17.0.31, Game Assistant 10.41.21, and another Game Assistant build 11.0.9.
@@ -26,11 +31,12 @@ Explore compatibility of the original Oplus Game Assistant experience with AOSP-
 - Colorx native libraries directly depend on Oplus-specific components, including vendor.oplus.hardware.gameinference-V1-ndk.so, libocenter.so, libostatslog.so, and ocenter-aidl-cpp.so.
 
 ## Next work
-1. Resolve DEX references into actual call sites and inspect service binding paths.
-2. Compare the two Game Assistant releases and identify the intended install set.
-3. Inspect native ELF dependencies and vendor symbol requirements.
-4. Map each feature to required packages, permissions, Binder services, and vendor interfaces.
-5. Implement only adapters supported by evidence and test on the confirmed target ROM/device.
+1. Implement the telemetry provider interface and read-only CPU sampling.
+2. Add device-verified GPU telemetry providers where the kernel/vendor exposes reliable sources.
+3. Add per-game FPS sampling only through interfaces that provide trustworthy frame attribution.
+4. Implement explicit user-managed game selection, session detection, and overlay permission flow.
+5. Continue resolving original Oplus call sites and map features to verified AOSP replacements or optional OEM adapters.
+6. Test on the confirmed target ROM/device; do not mark a feature working before runtime validation.
 
 ## Important constraint
 KernelSU can grant privileged access when authorized, but it does not itself provide missing Oplus framework classes, Binder services, permission definitions, vendor libraries, HAL implementations, or device-specific interfaces.
