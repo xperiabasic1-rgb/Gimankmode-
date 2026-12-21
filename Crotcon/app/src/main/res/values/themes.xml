@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CandyBar.Theme.App.DayNight" parent="CandyBar.Theme.Base">
+        <item name="cb_colorPrimary">#24133F</item>
+        <item name="cb_colorPrimaryDark">#160B29</item>
+        <item name="cb_colorAccent">#A36BFF</item>
+        <item name="android:statusBarColor">#160B29</item>
+        <item name="cb_navigationBar">#160B29</item>
+        <item name="cb_splashColor">#160B29</item>
+        <item name="cb_navigationViewHeaderBackground">#00000000</item>
+        <item name="cb_navigationViewTitle">#FFFFFF</item>
+        <item name="cb_navigationViewTitleBack">#33000000</item>
+        <item name="cb_navigationViewText">#E9DFFF</item>
+        <item name="cb_navigationViewTextSelected">#C7A7FF</item>
+        <item name="cb_navigationViewSelectedBackground">#33A36BFF</item>
+        <item name="cb_navigationViewRippleColor">#33FFFFFF</item>
+        <item name="cb_swipeRefresh">#A36BFF</item>
+        <item name="cb_tapIntroTitle">?cb_mainBackground</item>
+        <item name="cb_tapIntroDescription">?cb_mainBackground</item>
+        <item name="cb_tapIntroCircleInner">?cb_primaryText</item>
+        <item name="cb_tapIntroCircleOuter">?cb_secondaryText</item>
+        <item name="cb_toolbarIcon">#FFFFFF</item>
+        <item name="cb_tabIndicator">#C7A7FF</item>
+        <item name="cb_tabText">#99FFFFFF</item>
+        <item name="cb_tabTextSelected">#FFFFFF</item>
+        <item name="cb_cardBackground">#2B1A45</item>
+        <item name="cb_cardStroke">#332D1A45</item>
+        <item name="cb_rippleColor">#A36BFF</item>
+        <item name="cb_rippleAccent">#A36BFF</item>
+        <item name="cb_mainBackground">#160B29</item>
+        <item name="cb_primaryText">#FFFFFF</item>
+        <item name="cb_secondaryText">#C9B9E0</item>
+        <item name="cb_dividerList">#332B1A45</item>
+        <item name="cb_wallpaperStatusBar">#66000000</item>
+        <item name="cb_wallpaperToolbar">#66000000</item>
+    </style>
+</resources>
