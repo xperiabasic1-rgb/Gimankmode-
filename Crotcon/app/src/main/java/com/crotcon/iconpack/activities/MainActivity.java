@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -25,6 +26,9 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private LinearLayout content;
     private int selected = 0;
+    private final Handler previewHandler = new Handler();
+    private HorizontalScrollView previewScroller;
+    private Runnable previewTicker;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -79,11 +83,13 @@ public class MainActivity extends Activity {
     }
 
     private void showPage(int page) {
+        stopPreviewTicker();
         selected = page;
         content.removeAllViews();
         if (page == 0) home(); else about();
         root.removeViewAt(root.getChildCount() - 1);
         root.addView(makeNavigation());
+        if (page == 0) startPreviewTicker();
     }
 
     private void home() {
@@ -104,7 +110,9 @@ public class MainActivity extends Activity {
 
         addText("ICON PREVIEW", 11, CYAN, true, 0, 10);
         HorizontalScrollView horizontal = new HorizontalScrollView(this);
+        previewScroller = horizontal;
         horizontal.setHorizontalScrollBarEnabled(false);
+        horizontal.setOverScrollMode(View.OVER_SCROLL_NEVER);
         LinearLayout strip = new LinearLayout(this);
         strip.setOrientation(LinearLayout.HORIZONTAL);
         strip.setPadding(dp(2), dp(2), dp(2), dp(10));
@@ -119,6 +127,7 @@ public class MainActivity extends Activity {
             "Music", "Gallery", "Browser", "Notes", "Home", "Clock"
         };
         int shown = 0;
+        for (int copy = 0; copy < 2; copy++) {
         for (int i = 0; i < icons.length; i++) {
             int id = getResources().getIdentifier(icons[i], "drawable", getPackageName());
             if (id == 0) continue;
@@ -139,6 +148,7 @@ public class MainActivity extends Activity {
             strip.addView(item, lp);
             shown++;
         }
+        }
         if (shown == 0) {
             addText("Icon artwork will appear here as soon as the icon resources are included in the APK.",
                     13, MUTED, false, 0, 0);
@@ -146,7 +156,7 @@ public class MainActivity extends Activity {
             horizontal.addView(strip);
             content.addView(horizontal);
         }
-        addText("Swipe sideways to explore the Crotcon icon preview.",
+        addText("Crotcon icons keep moving in a continuous loop.",
                 12, MUTED, false, 2, 18);
         addText("GETTING STARTED", 11, CYAN, true, 12, 8);
         addText("Tap APPLY ICON PACK, then choose a supported launcher. You can also select Crotcon from your launcher's icon settings.",
@@ -173,6 +183,26 @@ public class MainActivity extends Activity {
         addText("Crotcon • A fresh look for everyday apps.", 12, MUTED, false, 18, 0);
     }
 
+    private void startPreviewTicker() {
+        if (previewScroller == null || previewTicker != null) return;
+        previewTicker = new Runnable() {
+            @Override public void run() {
+                if (selected != 0 || previewScroller == null) { stopPreviewTicker(); return; }
+                int loopWidth = previewScroller.getChildAt(0).getWidth() / 2;
+                if (loopWidth > 0 && previewScroller.getScrollX() >= loopWidth) previewScroller.scrollTo(0, 0);
+                else previewScroller.scrollBy(dp(1), 0);
+                previewHandler.postDelayed(this, 20);
+            }
+        };
+        previewScroller.post(() -> previewHandler.post(previewTicker));
+    }
+
+    private void stopPreviewTicker() {
+        if (previewTicker != null) { previewHandler.removeCallbacks(previewTicker); previewTicker = null; }
+    }
+
+    @Override protected void onPause() { stopPreviewTicker(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (selected == 0) startPreviewTicker(); }
     private void openLauncherPicker() {
         Intent intent = new Intent("com.novalauncher.THEME");
         intent.setPackage("com.teslacoilsw.launcher");
