@@ -1,0 +1,46 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.crotcon.iconpack'
+    compileSdk rootProject.ext.CompileSdk
+
+    defaultConfig {
+        applicationId 'com.crotcon.iconpack'
+        minSdk rootProject.ext.MinSdk
+        targetSdk rootProject.ext.TargetSdk
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    lint { abortOnError false }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+dependencies {
+    implementation 'com.github.zixpo:candybar:3.23.0'
+}
+
+tasks.register('copyXMLs') {
+    ['appfilter.xml', 'drawable.xml'].each { name ->
+        copy {
+            from "$projectDir/src/main/res/xml/$name"
+            into "$projectDir/src/main/assets/"
+        }
+    }
+}
+tasks.configureEach { task ->
+    if (task.name == 'assembleDebug' || task.name == 'assembleRelease') {
+        task.dependsOn copyXMLs
+    }
+}
