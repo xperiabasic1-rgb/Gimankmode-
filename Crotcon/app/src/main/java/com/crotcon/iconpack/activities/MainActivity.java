@@ -4,11 +4,14 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -41,10 +44,9 @@ public class MainActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.setPadding(dp(22), dp(18), dp(22), dp(12));
-        TextView brand = text("CROTCON", 23, WHITE, true);
-        top.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView mark = text("💧", 26, CYAN, true);
-        top.addView(mark);
+        top.addView(text("CROTCON", 23, WHITE, true),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        top.addView(text("💧", 26, CYAN, true));
         root.addView(top);
 
         ScrollView scroll = new ScrollView(this);
@@ -54,37 +56,14 @@ public class MainActivity extends Activity {
         content.setPadding(dp(18), dp(8), dp(18), dp(22));
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-
-        LinearLayout nav = new LinearLayout(this);
-        nav.setPadding(dp(10), dp(8), dp(10), dp(10));
-        nav.setBackgroundColor(Color.rgb(9, 13, 31));
-        String[] labels = {"HOME", "PREVIEW", "ABOUT"};
-        for (int i = 0; i < labels.length; i++) {
-            final int page = i;
-            Button b = new Button(this);
-            b.setText(labels[i]);
-            b.setTextSize(11);
-            b.setAllCaps(false);
-            b.setTextColor(i == selected ? CYAN : MUTED);
-            b.setBackgroundColor(Color.TRANSPARENT);
-            b.setOnClickListener(v -> showPage(page));
-            nav.addView(b, new LinearLayout.LayoutParams(0, dp(48), 1));
-        }
-        root.addView(nav);
+        root.addView(makeNavigation());
     }
 
-    private void showPage(int page) {
-        selected = page;
-        content.removeAllViews();
-        if (page == 0) home();
-        else if (page == 1) preview();
-        else about();
-        // Rebuild the bottom navigation to refresh selected state.
-        root.removeViewAt(root.getChildCount() - 1);
+    private LinearLayout makeNavigation() {
         LinearLayout nav = new LinearLayout(this);
         nav.setPadding(dp(10), dp(8), dp(10), dp(10));
         nav.setBackgroundColor(Color.rgb(9, 13, 31));
-        String[] labels = {"HOME", "PREVIEW", "ABOUT"};
+        String[] labels = {"DASHBOARD", "ABOUT"};
         for (int i = 0; i < labels.length; i++) {
             final int target = i;
             Button b = new Button(this);
@@ -96,75 +75,102 @@ public class MainActivity extends Activity {
             b.setOnClickListener(v -> showPage(target));
             nav.addView(b, new LinearLayout.LayoutParams(0, dp(48), 1));
         }
-        root.addView(nav);
+        return nav;
+    }
+
+    private void showPage(int page) {
+        selected = page;
+        content.removeAllViews();
+        if (page == 0) home(); else about();
+        root.removeViewAt(root.getChildCount() - 1);
+        root.addView(makeNavigation());
     }
 
     private void home() {
         addText("PIXEL GRID / ICON SYSTEM", 11, CYAN, true, 4, 12);
-        TextView title = text("Your home.\nReimagined.", 32, WHITE, true);
-        content.addView(title);
-        addText("A clean icon experience with Crotcon's own visual identity.", 14, MUTED, false, 0, 22);
+        content.addView(text("Your home.\nReimagined.", 32, WHITE, true));
+        addText("A clean icon experience with Crotcon's own visual identity.",
+                14, MUTED, false, 0, 22);
 
         LinearLayout hero = panel();
         hero.setPadding(dp(18), dp(20), dp(18), dp(20));
-        TextView symbol = text("💧", 44, WHITE, true);
-        hero.addView(symbol);
+        hero.addView(text("💧", 44, WHITE, true));
         addTextTo(hero, "CROTCON ICON PACK", 18, WHITE, true, 0, 6);
         addTextTo(hero, "Version 1.0.2  •  Pixel Grid", 12, MUTED, false, 0, 16);
         Button apply = actionButton("APPLY ICON PACK");
         apply.setOnClickListener(v -> openLauncherPicker());
         hero.addView(apply, new LinearLayout.LayoutParams(-1, dp(52)));
-        content.addView(hero, margin(-1, -2, 0, 0, 0, 18));
+        content.addView(hero, margin(-1, -2, 0, 0, 0, 22));
 
-        LinearLayout stats = new LinearLayout(this);
-        stats.addView(stat("01", "DASHBOARD"), new LinearLayout.LayoutParams(0, -2, 1));
-        stats.addView(stat("AOSP", "FRIENDLY"), new LinearLayout.LayoutParams(0, -2, 1));
-        content.addView(stats);
-
-        addText("GETTING STARTED", 11, CYAN, true, 22, 8);
-        addText("Tap APPLY ICON PACK, then choose a supported launcher. If your launcher does not appear, open its icon settings and select Crotcon manually.", 14, MUTED, false, 0, 0);
-    }
-
-    private void preview() {
-        addText("ICON GALLERY", 11, CYAN, true, 4, 8);
-        content.addView(text("Preview", 30, WHITE, true));
-        addText("The gallery is ready for the icon artwork and app mappings.", 14, MUTED, false, 0, 18);
-        LinearLayout p = panel();
-        p.setPadding(dp(18), dp(18), dp(18), dp(18));
-        String[] names = {"System", "Communication", "Media", "Tools"};
-        String[] glyphs = {"▦", "◉", "♫", "⌘"};
-        for (int i = 0; i < names.length; i++) {
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dp(10), 0, dp(10));
-            TextView icon = text(glyphs[i], 25, CYAN, true);
-            row.addView(icon, new LinearLayout.LayoutParams(dp(48), dp(48)));
-            TextView label = text(names[i], 15, WHITE, true);
-            row.addView(label);
-            p.addView(row);
-            if (i != names.length - 1) {
-                View line = new View(this);
-                line.setBackgroundColor(Color.rgb(39, 51, 82));
-                p.addView(line, new LinearLayout.LayoutParams(-1, dp(1)));
-            }
+        addText("ICON PREVIEW", 11, CYAN, true, 0, 10);
+        HorizontalScrollView horizontal = new HorizontalScrollView(this);
+        horizontal.setHorizontalScrollBarEnabled(false);
+        LinearLayout strip = new LinearLayout(this);
+        strip.setOrientation(LinearLayout.HORIZONTAL);
+        strip.setPadding(dp(2), dp(2), dp(2), dp(10));
+        String[] icons = {
+            "com_android_contacts", "com_android_camera2", "com_android_settings",
+            "com_android_calendar", "com_android_dialer", "com_android_mms",
+            "com_android_music", "com_android_gallery3d", "com_android_browser",
+            "com_xiaomi_notes", "com_xiaomi_smarthome", "com_android_clock"
+        };
+        String[] names = {
+            "Contacts", "Camera", "Settings", "Calendar", "Phone", "Messages",
+            "Music", "Gallery", "Browser", "Notes", "Home", "Clock"
+        };
+        int shown = 0;
+        for (int i = 0; i < icons.length; i++) {
+            int id = getResources().getIdentifier(icons[i], "drawable", getPackageName());
+            if (id == 0) continue;
+            LinearLayout item = new LinearLayout(this);
+            item.setGravity(Gravity.CENTER);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setPadding(dp(9), dp(12), dp(9), dp(8));
+            item.setBackground(round(PANEL, 16));
+            ImageView image = new ImageView(this);
+            image.setImageResource(id);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            item.addView(image, new LinearLayout.LayoutParams(dp(48), dp(48)));
+            TextView label = text(names[i], 10, MUTED, false);
+            label.setGravity(Gravity.CENTER);
+            item.addView(label, margin(dp(66), -2, 0, 7, 0, 0));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            lp.setMargins(0, 0, dp(9), 0);
+            strip.addView(item, lp);
+            shown++;
         }
-        content.addView(p);
-        addText("Icon artwork and appfilter mappings are separate assets; this build provides the standalone dashboard shell.", 12, MUTED, false, 16, 0);
+        if (shown == 0) {
+            addText("Icon artwork will appear here as soon as the icon resources are included in the APK.",
+                    13, MUTED, false, 0, 0);
+        } else {
+            horizontal.addView(strip);
+            content.addView(horizontal);
+        }
+        addText("Swipe sideways to explore the Crotcon icon preview.",
+                12, MUTED, false, 2, 18);
+        addText("GETTING STARTED", 11, CYAN, true, 12, 8);
+        addText("Tap APPLY ICON PACK, then choose a supported launcher. You can also select Crotcon from your launcher's icon settings.",
+                14, MUTED, false, 0, 0);
     }
 
     private void about() {
         addText("ABOUT CROTCON", 11, CYAN, true, 4, 8);
-        content.addView(text("Small details.\nA different feel.", 30, WHITE, true));
-        addText("Crotcon is an independent Android icon pack project built around a dark Pixel Grid interface and water-drop identity.", 14, MUTED, false, 12, 18);
+        content.addView(text("Made for your\nhome screen.", 30, WHITE, true));
+        addText("Crotcon is an Android icon pack featuring a distinctive Pixel Grid visual style, designed to give your home screen a consistent new look.",
+                14, MUTED, false, 12, 20);
+
         LinearLayout p = panel();
         p.setPadding(dp(18), dp(18), dp(18), dp(18));
-        addTextTo(p, "PROJECT", 10, CYAN, true, 0, 5);
-        addTextTo(p, "Crotcon Icon Pack", 16, WHITE, true, 0, 14);
+        addTextTo(p, "APP NAME", 10, CYAN, true, 0, 5);
+        addTextTo(p, "Crotcon Icon Pack", 16, WHITE, true, 0, 16);
         addTextTo(p, "VERSION", 10, CYAN, true, 0, 5);
-        addTextTo(p, "1.0.2", 16, WHITE, true, 0, 14);
-        addTextTo(p, "DASHBOARD", 10, CYAN, true, 0, 5);
-        addTextTo(p, "Standalone native Android UI — no CandyBar dependency.", 14, MUTED, false, 0, 0);
+        addTextTo(p, "1.0.2", 16, WHITE, true, 0, 16);
+        addTextTo(p, "DESIGN", 10, CYAN, true, 0, 5);
+        addTextTo(p, "Pixel Grid", 16, WHITE, true, 0, 16);
+        addTextTo(p, "PLATFORM", 10, CYAN, true, 0, 5);
+        addTextTo(p, "Android", 16, WHITE, true, 0, 0);
         content.addView(p);
+        addText("Crotcon • A fresh look for everyday apps.", 12, MUTED, false, 18, 0);
     }
 
     private void openLauncherPicker() {
@@ -183,13 +189,6 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackground(round(PANEL, 22));
-        return box;
-    }
-    private LinearLayout stat(String value, String caption) {
-        LinearLayout box = panel();
-        box.setPadding(dp(14), dp(16), dp(10), dp(14));
-        addTextTo(box, value, 20, WHITE, true, 0, 4);
-        addTextTo(box, caption, 9, MUTED, true, 0, 0);
         return box;
     }
     private Button actionButton(String label) {
