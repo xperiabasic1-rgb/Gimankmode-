@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<themeInfo>
+    <packageName>com.crotcon.iconpack</packageName>
+    <versionName>1.0.0</versionName>
+    <versionCode>1</versionCode>
+    <themeName>Crotcon</themeName>
+    <themePointColor>#A36BFF</themePointColor>
+    <themePreview img1="preview1" />
+    <preview img1="preview1" />
+</themeInfo>
