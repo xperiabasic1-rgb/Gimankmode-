@@ -13,6 +13,6 @@ public class MainActivity extends CandyBarMainActivity {
                 .setLicenseKey(License.getLicenseKey())
                 .setRandomString(License.getRandomString())
                 .setDonationProductsId(new String[0])
-                .setPremiumRequestProducts(new String[0], 0);
+                .setPremiumRequestProducts(new String[0], new int[0]);
     }
 }
