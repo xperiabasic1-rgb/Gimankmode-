@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'Crotcon/**'
-      - '.github/workflows/crotcon.yml'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
