@@ -1,5 +1,10 @@
-name: Build APK
-on: [push, workflow_dispatch]
+name: Build GimankMode APK
+on:
+  push:
+    paths:
+      - 'GimankMode/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
