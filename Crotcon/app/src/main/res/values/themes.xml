@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="CandyBar.Theme.App.DayNight" parent="CandyBar.Theme.Base">
-        <item name="cb_colorPrimary">#24133F</item>
-        <item name="cb_colorPrimaryDark">#160B29</item>
-        <item name="cb_colorAccent">#A36BFF</item>
-        <item name="android:statusBarColor">#160B29</item>
-        <item name="cb_navigationBar">#160B29</item>
-        <item name="cb_splashColor">#160B29</item>
+        <item name="cb_colorPrimary">#101A3D</item>
+        <item name="cb_colorPrimaryDark">#050817</item>
+        <item name="cb_colorAccent">#7B35FF</item>
+        <item name="android:statusBarColor">#050817</item>
+        <item name="cb_navigationBar">#050817</item>
+        <item name="cb_splashColor">#050817</item>
         <item name="cb_navigationViewHeaderBackground">#00000000</item>
         <item name="cb_navigationViewTitle">#FFFFFF</item>
         <item name="cb_navigationViewTitleBack">#33000000</item>
-        <item name="cb_navigationViewText">#E9DFFF</item>
-        <item name="cb_navigationViewTextSelected">#C7A7FF</item>
-        <item name="cb_navigationViewSelectedBackground">#33A36BFF</item>
-        <item name="cb_navigationViewRippleColor">#33FFFFFF</item>
-        <item name="cb_swipeRefresh">#A36BFF</item>
+        <item name="cb_navigationViewText">#DCE8FF</item>
+        <item name="cb_navigationViewTextSelected">#42C8FF</item>
+        <item name="cb_navigationViewSelectedBackground">#337B35FF</item>
+        <item name="cb_navigationViewRippleColor">#3342C8FF</item>
+        <item name="cb_swipeRefresh">#42C8FF</item>
         <item name="cb_tapIntroTitle">?cb_mainBackground</item>
         <item name="cb_tapIntroDescription">?cb_mainBackground</item>
         <item name="cb_tapIntroCircleInner">?cb_primaryText</item>
         <item name="cb_tapIntroCircleOuter">?cb_secondaryText</item>
         <item name="cb_toolbarIcon">#FFFFFF</item>
-        <item name="cb_tabIndicator">#C7A7FF</item>
+        <item name="cb_tabIndicator">#42C8FF</item>
         <item name="cb_tabText">#99FFFFFF</item>
         <item name="cb_tabTextSelected">#FFFFFF</item>
-        <item name="cb_cardBackground">#2B1A45</item>
-        <item name="cb_cardStroke">#332D1A45</item>
-        <item name="cb_rippleColor">#A36BFF</item>
-        <item name="cb_rippleAccent">#A36BFF</item>
-        <item name="cb_mainBackground">#160B29</item>
-        <item name="cb_primaryText">#FFFFFF</item>
-        <item name="cb_secondaryText">#C9B9E0</item>
-        <item name="cb_dividerList">#332B1A45</item>
-        <item name="cb_wallpaperStatusBar">#66000000</item>
-        <item name="cb_wallpaperToolbar">#66000000</item>
+        <item name="cb_cardBackground">#10152B</item>
+        <item name="cb_cardStroke">#663B54A0</item>
+        <item name="cb_rippleColor">#42C8FF</item>
+        <item name="cb_rippleAccent">#7B35FF</item>
+        <item name="cb_mainBackground">#050817</item>
+        <item name="cb_primaryText">#F5F8FF</item>
+        <item name="cb_secondaryText">#AAB8D5</item>
+        <item name="cb_dividerList">#332B3C68</item>
+        <item name="cb_wallpaperStatusBar">#66050817</item>
+        <item name="cb_wallpaperToolbar">#66050817</item>
     </style>
 </resources>
