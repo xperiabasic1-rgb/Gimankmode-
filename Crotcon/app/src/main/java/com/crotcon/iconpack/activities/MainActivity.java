@@ -2,6 +2,7 @@ package com.crotcon.iconpack.activities;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -204,15 +205,23 @@ public class MainActivity extends Activity {
     @Override protected void onPause() { stopPreviewTicker(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); if (selected == 0) startPreviewTicker(); }
     private void openLauncherPicker() {
-        Intent intent = new Intent("com.novalauncher.THEME");
-        intent.setPackage("com.teslacoilsw.launcher");
-        try { startActivity(intent); }
-        catch (Exception e) {
-            new android.app.AlertDialog.Builder(this)
-                .setTitle("Launcher settings")
-                .setMessage("Nova Launcher tidak ditemukan atau tidak menerima pemilih tema. Buka pengaturan launcher, lalu cari menu Icon style / Icon pack dan pilih Crotcon.")
-                .setPositiveButton("OK", null).show();
+        // Current Lawnchair builds expose this public action for direct icon-pack application.
+        Intent lawnchair = new Intent("app.lawnchair.APPLY_ICONS");
+        lawnchair.putExtra("packageName", getPackageName());
+        try {
+            startActivity(lawnchair);
+            return;
+        } catch (ActivityNotFoundException ignored) {
+            // Continue to the universal manual-selection guidance below.
+        } catch (Exception ignored) {
+            // A launcher may reject external apply requests; do not crash the dashboard.
         }
+
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("Apply Crotcon")
+            .setMessage("Buka pengaturan launcher, masuk ke Icon style / Icon pack, lalu pilih Crotcon. Pada Lawnchair: Home settings > General > Icon style.")
+            .setPositiveButton("OK", null)
+            .show();
     }
 
     private LinearLayout panel() {
