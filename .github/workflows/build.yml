@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'Crotcon/**'
+      - 'Crotcon-icon-assets.zip'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -14,6 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Import Crotcon icon assets
+        run: |
+          if [ -f Crotcon-icon-assets.zip ]; then
+            unzip -o Crotcon-icon-assets.zip -d .
+          else
+            echo "Crotcon-icon-assets.zip not found; building existing project."
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
