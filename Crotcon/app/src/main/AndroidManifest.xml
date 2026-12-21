@@ -1,32 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="auto">
+
     <application
         android:name=".applications.CrotconApplication"
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/CandyBar.Theme.App.DayNight">
+        android:theme="@style/Theme.App.Starting"
+        android:enableOnBackInvokedCallback="true">
+
         <activity
             android:name=".activities.MainActivity"
             android:exported="true"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.App.Starting"
+            android:configChanges="uiMode|orientation|keyboardHidden|screenSize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
             <intent-filter>
                 <action android:name="com.novalauncher.THEME" />
                 <category android:name="com.novalauncher.category.CUSTOM_ICON_PICKER" />
             </intent-filter>
+
             <intent-filter>
                 <action android:name="ch.deletescape.lawnchair.ICONPACK" />
                 <category android:name="ch.deletescape.lawnchair.PICK_ICON" />
             </intent-filter>
+
             <intent-filter>
                 <action android:name="org.adw.launcher.THEMES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+
             <intent-filter>
                 <action android:name="com.sonymobile.home.ICON_PACK" />
                 <category android:name="android.intent.category.DEFAULT" />
