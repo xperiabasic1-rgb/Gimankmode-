@@ -16,17 +16,25 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Standard ADW icon-pack discovery used by many AOSP-compatible launchers. -->
             <intent-filter>
-                <action android:name="com.novalauncher.THEME" />
-                <category android:name="com.novalauncher.category.CUSTOM_ICON_PICKER" />
+                <action android:name="org.adw.ActivityStarter.THEMES" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- Legacy ADW discovery compatibility. -->
+            <intent-filter>
+                <action android:name="org.adw.launcher.THEMES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- Lawnchair custom icon picker. -->
             <intent-filter>
                 <action android:name="ch.deletescape.lawnchair.ICONPACK" />
                 <category android:name="ch.deletescape.lawnchair.PICK_ICON" />
             </intent-filter>
+            <!-- Nova remains optional, not the primary target. -->
             <intent-filter>
-                <action android:name="org.adw.launcher.THEMES" />
-                <category android:name="android.intent.category.DEFAULT" />
+                <action android:name="com.novalauncher.THEME" />
+                <category android:name="com.novalauncher.category.CUSTOM_ICON_PICKER" />
             </intent-filter>
             <intent-filter>
                 <action android:name="com.sonymobile.home.ICON_PACK" />
