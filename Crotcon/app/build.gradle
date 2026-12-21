@@ -20,6 +20,17 @@ android {
         }
     }
 
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version',
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE*',
+                'META-INF/NOTICE*'
+            ]
+        }
+    }
+
     lint { abortOnError false }
 }
 
@@ -28,7 +39,15 @@ java {
 }
 
 dependencies {
-    implementation 'com.github.zixpo:candybar:3.23.0'
+    implementation('com.github.zixpo:candybar:3.23.0') {
+        // CandyBar pulls legacy Support Library artifacts alongside AndroidX.
+        // Keep AndroidX and remove the duplicate pre-AndroidX classes.
+        exclude group: 'com.android.support'
+    }
+}
+
+configurations.configureEach {
+    exclude group: 'com.android.support'
 }
 
 tasks.register('copyXMLs') {
