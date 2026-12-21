@@ -1,9 +1,0 @@
-plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
-android {
-    namespace 'com.gimank.gamemode'
-    compileSdk 34
-    defaultConfig { applicationId 'com.gimank.gamemode'; minSdk 29; targetSdk 34; versionCode 14; versionName '1.4' }
-    // Use Android Gradle Plugin's generated debug keystore in CI.
-    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    kotlinOptions { jvmTarget = '17' }
-}
