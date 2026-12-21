@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
         else if (page == 1) preview();
         else about();
         // Rebuild the bottom navigation to refresh selected state.
-        root.removeViewAt(1);
+        root.removeViewAt(root.getChildCount() - 1);
         LinearLayout nav = new LinearLayout(this);
         nav.setPadding(dp(10), dp(8), dp(10), dp(10));
         nav.setBackgroundColor(Color.rgb(9, 13, 31));
