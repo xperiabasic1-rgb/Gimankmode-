@@ -5,7 +5,7 @@
     <string name="home_title">Crotcon</string>
     <string name="home_image">home_image</string>
     <string name="home_image_style">card_landscape</string>
-    <string name="home_description"><![CDATA[Converted from a Xiaomi MRC theme. Original icon artwork is preserved where licensing permits.]]></string>
+    <string name="home_description"><![CDATA[Pixel Grid Icon Pack • Blue and violet pixel artwork for your home screen.]]></string>
     <string name="navigation_view_header">nav_head</string>
     <string name="navigation_view_header_title">Crotcon</string>
     <bool name="enable_apply">true</bool>
