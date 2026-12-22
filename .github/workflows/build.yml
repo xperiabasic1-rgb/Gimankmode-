@@ -22,14 +22,6 @@ jobs:
           else
             echo "Crotcon-icon-assets.zip not found; building existing project."
           fi
-      - name: Inspect icon inventory
-        run: |
-          echo "=== ICON ASSET README ==="
-          cat Crotcon/ICON_ASSETS_README.txt
-          echo "=== INVENTORY CSV ==="
-          sed -n '1,35p' Crotcon/icon-assets-inventory.csv
-          echo "=== DRAWABLE RESOURCE COUNT ==="
-          find Crotcon/app/src/main/res/drawable-nodpi -maxdepth 1 -type f -name 'crot_*.png' | wc -l
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
