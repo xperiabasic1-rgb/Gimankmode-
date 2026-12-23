@@ -1,9 +1,11 @@
-name: Build Crotcon APK
+name: Build Mlingui APK
 on:
   push:
     paths:
-      - 'Crotcon/**'
-      - 'Crotcon-icon-assets.zip'
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -15,29 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import Crotcon icon assets
-        run: |
-          if [ -f Crotcon-icon-assets.zip ]; then
-            unzip -o Crotcon-icon-assets.zip -d .
-          else
-            echo "Crotcon-icon-assets.zip not found; building existing project."
-          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.8.2'
-      - name: Build Crotcon debug APK
-        run: gradle -p Crotcon assembleDebug
+          gradle-version: '8.9'
+      - name: Build Mlingui debug APK
+        run: gradle assembleDebug
       - name: Rename APK
         run: |
           mkdir -p output
-          cp Crotcon/app/build/outputs/apk/debug/*.apk output/crotcon.apk
-      - name: Upload Crotcon APK
-        uses: actions/upload-artifact@v4
+          cp app/build/outputs/apk/debug/*.apk output/mlingui.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: crotcon-apk
-          path: output/crotcon.apk
+          name: mlingui-apk
+          path: output/mlingui.apk
           if-no-files-found: error
