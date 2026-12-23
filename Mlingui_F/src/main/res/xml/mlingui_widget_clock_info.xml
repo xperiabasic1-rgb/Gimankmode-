@@ -5,5 +5,5 @@
     android:initialLayout="@layout/mlingui_widget_clock_horizontal"
     android:resizeMode="horizontal"
     android:widgetCategory="home_screen"
-    android:updatePeriodMillis="0"
+    android:updatePeriodMillis="1800000"
     android:description="@string/mlingui_widget_description" />
