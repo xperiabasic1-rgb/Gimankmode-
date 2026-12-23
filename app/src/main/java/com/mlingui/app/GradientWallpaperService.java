@@ -66,6 +66,9 @@ public class GradientWallpaperService extends WallpaperService {
                 catch (IllegalStateException ignored) { }
             } else if (visible && completed) {
                 drawStill();
+            } else if (visible && player == null) {
+                handler.removeCallbacks(startTask);
+                handler.post(startTask);
             }
         }
 
