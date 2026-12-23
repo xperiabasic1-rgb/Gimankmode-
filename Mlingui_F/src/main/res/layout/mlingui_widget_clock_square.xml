@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mlingui_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/mlingui_widget_glass"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/mlingui_widget_hours"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:format12Hour="h"
+            android:format24Hour="HH"
+            android:textColor="#F7FBFF"
+            android:textSize="43sp"
+            android:fontFamily="sans"
+            android:letterSpacing="-0.035"
+            android:singleLine="true" />
+
+        <TextClock
+            android:id="@+id/mlingui_widget_minutes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:format12Hour="mm"
+            android:format24Hour="mm"
+            android:textColor="#F7FBFF"
+            android:textSize="43sp"
+            android:fontFamily="sans"
+            android:letterSpacing="-0.035"
+            android:singleLine="true" />
+    </LinearLayout>
+</FrameLayout>

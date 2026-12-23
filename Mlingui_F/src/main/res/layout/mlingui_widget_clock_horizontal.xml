@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mlingui_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/mlingui_widget_glass"
+    android:padding="12dp">
+
+    <TextClock
+        android:id="@+id/mlingui_widget_time"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:textColor="#F7FBFF"
+        android:textSize="48sp"
+        android:fontFamily="sans"
+        android:letterSpacing="-0.035"
+        android:singleLine="true" />
+</FrameLayout>

@@ -1,16 +1,17 @@
-# Mlingui F — Widget
+# Mlingui F — Glass Clock Widgets
 
-Modul sumber widget Mlingui baru. Folder ini sengaja dipisahkan dari lima arsip Claude agar implementasi widget baru tidak mencampur atau menghapus sumber lama.
+Dua widget jam digital untuk launcher Android:
 
-## Widget
-Satu widget jam digital bergaya dark glass:
-- Jam dan menit mengikuti waktu perangkat.
-- Tanggal lokal mengikuti locale Android.
-- Ukuran fleksibel mulai 2×2.
+- **Horizontal 2×4:** satu baris, contoh `12:30`.
+- **Square 2×2:** dua baris, contoh `12` di atas dan `30` di bawah, tanpa titik dua.
+- Latar dark translucent glass dengan border dan highlight tipis.
+- Menggunakan Android `TextClock` supaya pembaruan menit ditangani framework, tanpa service atau alarm aplikasi yang terus berjalan.
 - Tap widget membuka aplikasi Mlingui.
-- Tidak memakai service atau permission khusus.
+
+## Transparansi dan blur
+Background memakai warna semi-transparan agar wallpaper tetap terlihat. Widget pihak ketiga tidak bisa meminta blur wallpaper di belakang dirinya secara konsisten pada semua launcher/ROM; karena itu desain memakai translucent glass statis sebagai fallback ringan.
 
 ## Integrasi
-Salin isi `src/main` ke project Android Mlingui dengan package dasar `com.mlingui.wallpaper`. Gabungkan deklarasi receiver dari `AndroidManifest.xml` ke manifest utama. Pastikan resource ID tidak bentrok.
+Salin isi `src/main` ke project Android Mlingui dengan package dasar `com.mlingui.wallpaper`. Gabungkan dua deklarasi receiver dari `AndroidManifest.xml` ke manifest utama. Pastikan `MainActivity` tersedia dan resource tidak bentrok.
 
-Catatan: folder ini belum dimasukkan ke workflow build utama. Arsip Claude di root repo tetap tidak berubah.
+Folder ini tetap terpisah dari arsip ZIP lain dan belum dimasukkan ke workflow build utama. Belum ada klaim bahwa APK utama sudah memuat kedua widget.
