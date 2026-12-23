@@ -1,5 +1,6 @@
 package com.mlingui.wallpaper.widget;
 
+import com.mlingui.wallpaper.R;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
